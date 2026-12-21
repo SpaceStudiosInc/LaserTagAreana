@@ -1,0 +1,409 @@
+[gd_scene load_steps=18 format=3 uid="uid://bhev45rdk388l"]
+
+[ext_resource type="Texture2D" uid="uid://cyn462rhwtewi" path="res://images.jpeg" id="1_fh4n8"]
+[ext_resource type="Texture2D" uid="uid://byon587yog1t0" path="res://Grid.png" id="2_grid"]
+[ext_resource type="MeshLibrary" uid="uid://b0wbglc14llqx" path="res://Models.tres" id="3_models"]
+[ext_resource type="Script" uid="uid://ejpdf1m751l4" path="res://Script/grid_builder.gd" id="4_builder"]
+[ext_resource type="Theme" path="res://theme.tres" id="5_theme"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_dark"]
+sky_top_color = Color(0.01, 0.01, 0.02, 1)
+sky_horizon_color = Color(0.03, 0.03, 0.04, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.01, 1)
+ground_horizon_color = Color(0.03, 0.03, 0.04, 1)
+
+[sub_resource type="Sky" id="Sky_dark"]
+sky_material = SubResource("SkyMat_dark")
+
+[sub_resource type="Environment" id="Env_build"]
+background_mode = 2
+sky = SubResource("Sky_dark")
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.37, 0.42, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.03, 0.03, 0.04, 1)
+fog_density = 0.012
+
+[sub_resource type="StandardMaterial3D" id="Mat_concrete"]
+albedo_texture = ExtResource("1_fh4n8")
+uv1_scale = Vector3(20, 20, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("Mat_concrete")
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="Mat_grid"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_grid")
+uv1_scale = Vector3(3.3333, 3.3333, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
+material = SubResource("Mat_grid")
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hover"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hover"]
+material = SubResource("Mat_hover")
+size = Vector2(2, 2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ghost"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.9, 1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="Mat_erase"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.25, 0.25, 0.55)
+
+[sub_resource type="StyleBoxFlat" id="Style_erase"]
+bg_color = Color(0.82, 0.24, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[node name="Node3D" type="Node3D" unique_id=1240016033]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1776591202]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=246325065]
+environment = SubResource("Env_build")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=147831069]
+transform = Transform3D(0.81915206, -0.46984634, 0.32898995, 0, 0.57357645, 0.81915206, -0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="OverheadLight" type="OmniLight3D" parent="." unique_id=1264218965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 14, -1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 45.0
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2147324220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="GridOverlay" type="MeshInstance3D" parent="." unique_id=2147324221]
+mesh = SubResource("PlaneMesh_grid")
+
+[node name="HoverCell" type="MeshInstance3D" parent="." unique_id=2147324222]
+unique_name_in_owner = true
+visible = false
+mesh = SubResource("PlaneMesh_hover")
+
+[node name="PlaceGhost" type="MeshInstance3D" parent="." unique_id=2147324223]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("Mat_ghost")
+
+[node name="EraseGhost" type="MeshInstance3D" parent="." unique_id=2147324224]
+unique_name_in_owner = true
+visible = false
+material_override = SubResource("Mat_erase")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=17968432]
+mesh_library = ExtResource("3_models")
+cell_size = Vector3(2, 2, 2)
+script = ExtResource("4_builder")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1373865198]
+
+[node name="Root" type="Control" parent="UI" unique_id=1373865199]
+theme = ExtResource("5_theme")
+mouse_filter = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="PanelContainer" parent="UI/Root" unique_id=1373865200]
+mouse_filter = 0
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="Row" type="HBoxContainer" parent="UI/Root/TopBar" unique_id=1373865201]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Brand" type="Label" parent="UI/Root/TopBar/Row" unique_id=1373865202]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.75, 1, 1)
+text = "BUILDER"
+
+[node name="Gap1" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865203]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="PlaceBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Place"
+
+[node name="EraseBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865205]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 36)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Erase"
+theme_override_styles/pressed = SubResource("Style_erase")
+theme_override_styles/hover_pressed = SubResource("Style_erase")
+
+[node name="Gap2" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865206]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="UndoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865207]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+focus_mode = 0
+text = "Undo"
+
+[node name="RedoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865208]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+focus_mode = 0
+text = "Redo"
+
+[node name="Spacer" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865209]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865210]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 36)
+layout_mode = 2
+focus_mode = 0
+text = "Menu"
+
+[node name="LeftPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865211]
+mouse_filter = 0
+offset_left = 12.0
+offset_top = 84.0
+offset_right = 276.0
+offset_bottom = 420.0
+
+[node name="LeftBox" type="VBoxContainer" parent="UI/Root/LeftPanel" unique_id=1373865212]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PiecesLabel" type="Label" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865213]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+text = "PIECES"
+
+[node name="WallRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865214]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WallSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/WallRow" unique_id=1373865215]
+custom_minimum_size = Vector2(12, 36)
+layout_mode = 2
+color = Color(0.8, 0.24, 0.22, 1)
+
+[node name="WallBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/WallRow" unique_id=1373865216]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Wall"
+
+[node name="DoorRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865217]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DoorSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/DoorRow" unique_id=1373865218]
+custom_minimum_size = Vector2(12, 36)
+layout_mode = 2
+color = Color(0.55, 0.35, 0.16, 1)
+
+[node name="DoorBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/DoorRow" unique_id=1373865219]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Door Frame"
+
+[node name="HalfRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865220]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HalfSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/HalfRow" unique_id=1373865221]
+custom_minimum_size = Vector2(12, 36)
+layout_mode = 2
+color = Color(0.92, 0.8, 0.24, 1)
+
+[node name="HalfBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/HalfRow" unique_id=1373865222]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Half Wall"
+
+[node name="WindowRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865223]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WindowSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/WindowRow" unique_id=1373865224]
+custom_minimum_size = Vector2(12, 36)
+layout_mode = 2
+color = Color(0.25, 0.74, 0.92, 1)
+
+[node name="WindowBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/WindowRow" unique_id=1373865225]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+text = "Window"
+
+[node name="Sep1" type="HSeparator" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865226]
+layout_mode = 2
+
+[node name="OrientBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865227]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+text = "Side: Front"
+
+[node name="StatusLabel" type="Label" parent="UI/Root" unique_id=1373865228]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -44.0
+offset_right = 260.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+text = "Ready"
+
+[node name="ControlsLabel" type="Label" parent="UI/Root" unique_id=1373865229]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -84.0
+offset_right = 520.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+text = "Q / E turn    W S A D move    Z / C up and down    Tab look    Esc menu
+R side    1-4 pieces    Ctrl+Z undo    Ctrl+Shift+Z redo    Ctrl+S save"
+
+[node name="MenuPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865230]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -260.0
+offset_right = 190.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBox" type="VBoxContainer" parent="UI/Root/MenuPanel" unique_id=1373865231]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MenuTitle" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865232]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Menu"
+
+[node name="ResumeBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865233]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "Resume"
+
+[node name="Sep2" type="HSeparator" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865234]
+layout_mode = 2
+
+[node name="SaveLabel" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865235]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+text = "SAVE / LOAD"
+
+[node name="NameEdit" type="LineEdit" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865236]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+placeholder_text = "Map name"
+text = "my_map"
+
+[node name="SaveBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865237]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "Save map"
+
+[node name="LoadOption" type="OptionButton" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865238]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+
+[node name="LoadBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865239]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "Load selected"
+
+[node name="Sep3" type="HSeparator" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865240]
+layout_mode = 2
+
+[node name="NewBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865241]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "New map"
+
+[node name="QuitBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "Quit"
