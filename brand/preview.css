@@ -1,0 +1,290 @@
+/* Styles for brand/preview.html only. Colours, sizes, and chamfers come from tokens.css. */
+@font-face {
+  font-family: "Digital Galaxy";
+  src: url("../fonts/DigitalGalaxy-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--color-night);
+  color: var(--color-signal);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+a {
+  color: var(--color-signal);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+.skip-link:focus-visible {
+  outline: var(--focus-width) solid var(--color-signal);
+  outline-offset: var(--focus-offset);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-signal);
+  color: var(--color-night);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.preview {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  margin: 0 0 var(--space-3);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  margin: var(--space-7) 0 var(--space-4);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ash);
+}
+
+section > p {
+  margin-bottom: var(--space-4);
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--color-divider);
+}
+
+.swatch--night {
+  background: var(--color-night);
+}
+
+.swatch--signal {
+  background: var(--color-signal);
+}
+
+.swatch img {
+  max-width: 100%;
+  height: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Focus ring sits on a wrapper with no clip-path. */
+.focus-frame {
+  display: inline-block;
+}
+
+.focus-frame:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--color-signal);
+  outline-offset: var(--focus-offset);
+}
+
+/* Button: Signal outer layer clipped to the chamfer; Slate inner layer inset by the outline. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--size-control-min);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: var(--color-signal);
+  color: var(--color-signal);
+  font: inherit;
+  font-size: var(--font-size-button);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing-body);
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button)) 0,
+    100% var(--chamfer-button),
+    100% 100%,
+    0 100%
+  );
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: var(--outline-control);
+  z-index: -1;
+  background: var(--color-slate);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button-inner)) 0,
+    100% var(--chamfer-button-inner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.btn:hover::before,
+.btn--hover::before {
+  background: var(--color-slate-hover);
+}
+
+.btn:active,
+.btn--pressed {
+  color: var(--color-night);
+}
+
+.btn:active::before,
+.btn--pressed::before {
+  background: var(--color-signal);
+}
+
+.btn--primary {
+  color: var(--color-night);
+}
+
+.btn--primary::before {
+  background: var(--color-signal);
+}
+
+.btn[aria-disabled="true"] {
+  background: var(--color-disabled-text);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.btn[aria-disabled="true"]::before,
+.btn[aria-disabled="true"]:hover::before {
+  background: var(--color-disabled-fill);
+}
+
+/* Panel: Signal outer layer, Night body inset by the outline. */
+.panel {
+  padding: var(--outline-panel);
+  background: var(--color-signal);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-panel)) 0,
+    100% var(--chamfer-panel),
+    100% 100%,
+    0 100%
+  );
+}
+
+.panel__body {
+  padding: var(--space-5);
+  background: var(--color-night);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-panel-inner)) 0,
+    100% var(--chamfer-panel-inner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.panel__body h2 {
+  margin-top: 0;
+}
+
+.panel__body p {
+  color: var(--color-ash);
+}
+
+/* Form field: Signal outer layer, Deep Field input inset by the outline. */
+.field-group {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 320px;
+}
+
+.label {
+  font-size: var(--font-size-label);
+  line-height: var(--line-height);
+  color: var(--color-signal);
+}
+
+.field-frame {
+  display: block;
+}
+
+.field {
+  display: block;
+  padding: var(--outline-control);
+  background: var(--color-signal);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button)) 0,
+    100% var(--chamfer-button),
+    100% 100%,
+    0 100%
+  );
+}
+
+.field input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: var(--color-field);
+  color: var(--color-signal);
+  font: inherit;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button-inner)) 0,
+    100% var(--chamfer-button-inner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.field input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+/* The focus ring is on .field-frame, so the input's own outline is hidden. */
+.field input:focus {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--font-size-h1-mobile);
+  }
+}

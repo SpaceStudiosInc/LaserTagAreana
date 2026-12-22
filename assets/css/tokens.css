@@ -1,0 +1,54 @@
+/* Laser Tag brand tokens. This is the only file that defines brand values.
+   Other stylesheets read these custom properties and never repeat the values. */
+:root {
+  /* Colour */
+  --color-night: #0c0c0c;
+  --color-slate: #1c1c1c;
+  --color-slate-hover: #2c2c2c;
+  --color-field: #060606;
+  --color-disabled-fill: #0a0a0a;
+  --color-signal: #ffffff;
+  --color-ash: #b5b5b5;
+  --color-placeholder: #a1a1a1;
+  --color-disabled-text: #6e6e6e;
+  --color-divider: #333333;
+
+  /* Type */
+  --font-family: "Digital Galaxy", monospace;
+  --font-size-brand: 20px;
+  --font-size-h1: 40px;
+  --font-size-h1-mobile: 30px;
+  --font-size-h2: 24px;
+  --font-size-body: 16px;
+  --font-size-label: 13px;
+  --font-size-button: 16px;
+  --line-height: 1.5;
+  --letter-spacing-heading: 1px;
+  --letter-spacing-body: 0;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Size */
+  --size-control-min: 44px;
+
+  /* Shape */
+  --chamfer-panel: 12px;
+  --chamfer-button: 6px;
+  --outline-panel: 2px;
+  --outline-control: 1px;
+  --focus-width: 2px;
+  --focus-offset: var(--space-1);
+
+  /* Inner chamfers for two-layer outlines.
+     An inner layer inset by the outline width needs a chamfer of
+     (outer chamfer) - (2 - sqrt 2) x (outline width). */
+  --chamfer-panel-inner: calc(var(--chamfer-panel) - 0.5858 * var(--outline-panel));
+  --chamfer-button-inner: calc(var(--chamfer-button) - 0.5858 * var(--outline-control));
+}

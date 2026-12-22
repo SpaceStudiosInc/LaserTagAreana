@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Brand preview | Laser Tag</title>
+  <meta name="description" content="Components from the Laser Tag brand kit, shown in each state.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="preview">
+    <h1>Brand preview</h1>
+    <p>Components from <a href="brand-kit.md">brand-kit.md</a>, shown in each state. Tab through the controls to check focus.</p>
+
+    <section aria-labelledby="logo-heading">
+      <h2 id="logo-heading">Logo</h2>
+      <div class="swatch swatch--night">
+        <img src="logo.svg" alt="Laser Tag" width="298" height="61">
+      </div>
+      <div class="swatch swatch--signal">
+        <img src="logo-reversed.svg" alt="Laser Tag, reversed" width="298" height="61">
+      </div>
+    </section>
+
+    <section aria-labelledby="button-heading">
+      <h2 id="button-heading">Buttons</h2>
+      <div class="row">
+        <span class="focus-frame"><button type="button" class="btn">Default</button></span>
+        <span class="focus-frame"><button type="button" class="btn btn--hover">Hover</button></span>
+        <span class="focus-frame"><button type="button" class="btn btn--pressed">Pressed</button></span>
+        <span class="focus-frame"><button type="button" class="btn btn--primary">Book a session</button></span>
+        <span class="focus-frame"><button type="button" class="btn" aria-disabled="true">Disabled</button></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="panel-heading">
+      <h2 id="panel-heading">Panel</h2>
+      <div class="panel">
+        <div class="panel__body">
+          <h2>Open play</h2>
+          <p>Panel text uses Signal or Ash. Panels do not nest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="link-heading">
+      <h2 id="link-heading">Link</h2>
+      <p><a href="#link-heading">Link in body text</a>. Links stay underlined.</p>
+    </section>
+
+    <section aria-labelledby="field-heading">
+      <h2 id="field-heading">Form field</h2>
+      <div class="field-group">
+        <label for="preview-name" class="label">Name</label>
+        <span class="focus-frame field-frame">
+          <span class="field"><input id="preview-name" type="text" placeholder="First name"></span>
+        </span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

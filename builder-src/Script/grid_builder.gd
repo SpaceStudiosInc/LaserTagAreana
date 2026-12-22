@@ -30,6 +30,7 @@ window.ltaPickFile = function () {
 """
 const DEFAULT_LIMIT := 999
 const CONFIG_PATH := "config.json"
+const QUIT_JS := "if (window.parent !== window) { window.parent.postMessage('lta-quit', window.location.origin); } else { window.location.assign('../index.html'); }"
 const PIECE_KEYS := ["wall", "door", "half", "window"]
 const PIECE_NAMES := ["Wall", "Door Frame", "Half Wall", "Window"]
 const SIDE_NAMES := ["Front", "Right", "Back", "Left"]
@@ -126,13 +127,20 @@ func _ready() -> void:
 	else:
 		import_button.visible = false
 	_load_config()
-	quit_button.pressed.connect(get_tree().quit)
+	quit_button.pressed.connect(_on_quit_pressed)
 	_recount()
 	_select(0)
 	_set_tool(TOOL_PLACE)
 	_set_menu(false)
 	_set_status("Ready")
 	_intro()
+
+
+func _on_quit_pressed() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(QUIT_JS, true)
+	else:
+		get_tree().quit()
 
 
 # ── Intro ──
