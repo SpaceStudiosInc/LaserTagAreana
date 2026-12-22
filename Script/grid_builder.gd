@@ -44,6 +44,8 @@ const HOVER_Y := 0.02
 @onready var status: Label = %StatusLabel
 @onready var top_bar: Control = %TopBar
 @onready var left_panel: Control = %LeftPanel
+@onready var tooltip: PanelContainer = %ToolTip
+@onready var tip_text: Label = %TipText
 
 # ── State ──
 var yaw := 0.0
@@ -56,7 +58,6 @@ var counts := [0, 0, 0, 0]
 var looking := false
 var menu_open := false
 var painting := false
-var stroke := {}
 var undo_stack: Array = []
 var redo_stack: Array = []
 var menu_tween: Tween
@@ -68,6 +69,8 @@ func _ready() -> void:
 	yaw = 0.0
 	for i in 4:
 		piece_buttons[i].pressed.connect(_select.bind(i))
+		piece_buttons[i].mouse_entered.connect(_show_tip.bind(i))
+		piece_buttons[i].mouse_exited.connect(_hide_tip)
 	orient_button.pressed.connect(_cycle_side)
 	place_button.pressed.connect(_set_tool.bind(TOOL_PLACE))
 	erase_button.pressed.connect(_set_tool.bind(TOOL_ERASE))
@@ -105,7 +108,7 @@ func _intro() -> void:
 
 
 func _process(delta: float) -> void:
-	if not menu_open and not Input.is_key_pressed(KEY_CTRL):
+	if not menu_open and not (Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META)):
 		var input := Vector3.ZERO
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 			input.z -= 1
@@ -130,11 +133,14 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.ctrl_pressed and event.keycode == KEY_Z:
+		if (event.ctrl_pressed or event.meta_pressed) and event.keycode == KEY_Z:
 			if event.shift_pressed:
 				_redo()
 			else:
 				_undo()
+			return
+		if (event.ctrl_pressed or event.meta_pressed) and event.keycode == KEY_Y:
+			_redo()
 			return
 		match event.keycode:
 			KEY_ESCAPE:
@@ -167,11 +173,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_LEFT:
 				if event.pressed and not looking and not menu_open:
 					painting = true
-					stroke.clear()
 					_apply_at(event.position)
 				elif not event.pressed and painting:
 					painting = false
-					_end_stroke()
 	elif event is InputEventMouseMotion:
 		if looking:
 			yaw -= event.relative.x * LOOK_SENS
@@ -185,9 +189,7 @@ func _set_looking(on: bool) -> void:
 	if on and menu_open:
 		return
 	looking = on
-	if painting:
-		painting = false
-		_end_stroke()
+	painting = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
 
 
@@ -254,12 +256,10 @@ func _select(i: int) -> void:
 
 func _cycle_side() -> void:
 	side = (side + 1) % 4
-	orient_button.text = "Side: " + SIDE_NAMES[side]
+	orient_button.text = SIDE_NAMES[side]
 
 
 func _refresh_counts() -> void:
-	for i in 4:
-		piece_buttons[i].text = "%s    %d / %d" % [PIECE_NAMES[i], counts[i], LIMIT]
 	undo_button.disabled = undo_stack.is_empty()
 	redo_button.disabled = redo_stack.is_empty()
 
@@ -269,6 +269,19 @@ func _recount() -> void:
 	for c in get_used_cells():
 		counts[get_cell_item(c) / 4] += 1
 	_refresh_counts()
+
+
+# ── Tooltip ──
+func _show_tip(i: int) -> void:
+	tip_text.text = "%s   %d / %d" % [PIECE_NAMES[i], counts[i], LIMIT]
+	tooltip.visible = true
+	tooltip.reset_size()
+	var b := piece_buttons[i]
+	tooltip.global_position = b.global_position + Vector2(b.size.x + 8.0, (b.size.y - tooltip.size.y) * 0.5)
+
+
+func _hide_tip() -> void:
+	tooltip.visible = false
 
 
 # ── Hover and ghosts ──
@@ -325,11 +338,8 @@ func _apply_at(screen: Vector2) -> void:
 		new_item = _item()
 	elif old == INVALID_CELL_ITEM:
 		return
-	if stroke.has(cell):
-		stroke[cell][1] = new_item
-	else:
-		stroke[cell] = [old, new_item]
 	_set_cell(cell, new_item)
+	_push_history([[cell, old, new_item]])
 
 
 func _set_cell(cell: Vector3i, item: int) -> void:
@@ -342,17 +352,6 @@ func _set_cell(cell: Vector3i, item: int) -> void:
 		counts[item / 4] += 1
 		set_cell_item(cell, item)
 	_refresh_counts()
-
-
-func _end_stroke() -> void:
-	var changes := []
-	for cell in stroke:
-		var o: int = stroke[cell][0]
-		var n: int = stroke[cell][1]
-		if o != n:
-			changes.append([cell, o, n])
-	stroke.clear()
-	_push_history(changes)
 
 
 func _push_history(changes: Array) -> void:

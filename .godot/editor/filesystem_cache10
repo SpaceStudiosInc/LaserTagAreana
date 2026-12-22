@@ -1,10 +1,10 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797949567
-BRAND_KIT.md::TextFile::-1::1797949058::0::1::::<><><>0<>0<><>::
+::res://::1797950628
+BRAND_KIT.md::TextFile::-1::1797950573::0::1::::<><><>0<>0<><>::
 Grid.png::CompressedTexture2D::6547291407915864753::1797947808::1797948477::1::::<><><>0<>0<>f3e3664b6c9dd154e0cecb37ada20eac<>res://.godot/imported/Grid.png-2111b632e1715715316a25911ba3fa72.s3tc.ctex::
 icon.svg::CompressedTexture2D::4585516391191331078::1797800102::1797948476::1::::<><><>0<>0<>43399fa714f7ec08dac98e4d0fa9d44b<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 Models.tres::MeshLibrary::4186630099056402379::1797949567::0::1::::<><><>0<>0<><>::res://materials/door.tres<>res://materials/half_wall.tres<>res://materials/wall.tres<>res://materials/window.tres
-theme.tres::Theme::2848129030870264110::1797949567::0::1::::<><><>0<>0<><>::uid://bugue0pddxjae::::res://fonts/DigitalGalaxy-Regular.ttf<>uid://cvv7xa7qc0xi0::::res://ui/btn_disabled.png<>uid://d1tnrt1c8s6m0::::res://ui/btn_hover.png<>uid://b3mky4fu06jif::::res://ui/btn_normal.png<>uid://dowimvsbefvao::::res://ui/btn_pressed.png<>uid://tmimnew3vnkg::::res://ui/field.png<>uid://ivdwfx5weqxf::::res://ui/panel.png
+theme.tres::Theme::2848129030870264110::1797950567::0::1::::<><><>0<>0<><>::uid://bugue0pddxjae::::res://fonts/DigitalGalaxy-Regular.ttf<>uid://cvv7xa7qc0xi0::::res://ui/btn_disabled.png<>uid://d1tnrt1c8s6m0::::res://ui/btn_hover.png<>uid://b3mky4fu06jif::::res://ui/btn_normal.png<>uid://dowimvsbefvao::::res://ui/btn_pressed.png<>uid://tmimnew3vnkg::::res://ui/field.png<>uid://ivdwfx5weqxf::::res://ui/panel.png
 ::res://fonts/::1797949172
 DigitalGalaxy-Regular.ttf::FontFile::3803806642406105776::1797948972::1797949172::1::::<><><>0<>0<>a315601b7902f565c8c39cb2b67ce1b8<>res://.godot/imported/DigitalGalaxy-Regular.ttf-712f24628de11404a92dfb4f80aa3f17.fontdata::
 ::res://materials/::1797949048
@@ -18,19 +18,27 @@ hover_cell.tres::StandardMaterial3D::-1::1797949048::0::1::::<><><>0<>0<><>::
 wall.tres::StandardMaterial3D::-1::1797949048::0::1::::<><><>0<>0<><>::
 window.tres::StandardMaterial3D::-1::1797949048::0::1::::<><><>0<>0<><>::
 ::res://Scene/::1797949836
-Build Area.tscn::PackedScene::2887328547159893393::1797949836::0::1::::<><><>0<>0<><>::uid://b0wbglc14llqx::::res://Models.tres<>uid://ejpdf1m751l4::::res://Script/grid_builder.gd<>uid://bgtwje8vhjyuo::::res://theme.tres<>uid://bugue0pddxjae::::res://fonts/DigitalGalaxy-Regular.ttf<>res://materials/erase_ghost.tres<>res://materials/floor.tres<>res://materials/ghost.tres<>res://materials/grid_overlay.tres<>res://materials/hover_cell.tres<>uid://bujxgcm135w7e::::res://ui/btn_erase.png
+Build Area.tscn::PackedScene::2887328547159893393::1797950567::0::1::::<><><>0<>0<><>::uid://b0wbglc14llqx::::res://Models.tres<>uid://ejpdf1m751l4::::res://Script/grid_builder.gd<>uid://bgtwje8vhjyuo::::res://theme.tres<>uid://bugue0pddxjae::::res://fonts/DigitalGalaxy-Regular.ttf<>res://materials/erase_ghost.tres<>res://materials/floor.tres<>res://materials/ghost.tres<>res://materials/grid_overlay.tres<>res://materials/hover_cell.tres<>uid://bujxgcm135w7e::::res://ui/btn_erase.png
 ::res://Script/::1797800102
-grid_builder.gd::GDScript::300251189982742123::1797949058::0::1::::<>GridMap<><>0<>0<><>::
-::res://ui/::1797950135
-btn_disabled.png::CompressedTexture2D::6292143083812867181::1797949048::1797949172::1::::<><><>0<>0<>a9b4f97f3e1f63483d2170f98005d7d1<>res://.godot/imported/btn_disabled.png-68278dd56850c2580c6b09a7d3c9f9b0.ctex::
-btn_erase.png::CompressedTexture2D::3810184286641642124::1797949048::1797949172::1::::<><><>0<>0<>93feb4570bb67290bb7f383e17afe2a9<>res://.godot/imported/btn_erase.png-391a8308f27edfc84098049315592054.ctex::
-btn_hover.png::CompressedTexture2D::9024215880641909389::1797949048::1797949172::1::::<><><>0<>0<>0a68d1a1102b06bd05b2901bf64509ad<>res://.godot/imported/btn_hover.png-b1eae574f00ebabb5f7b35369a0f9324.ctex::
-btn_normal.png::CompressedTexture2D::4377132399432629505::1797949048::1797949172::1::::<><><>0<>0<>a5f16551f889fc6e38a6b39a1139f8a1<>res://.godot/imported/btn_normal.png-28ab6e68e8d5dc8699e79dee1cd95a4e.ctex::
-btn_pressed.png::CompressedTexture2D::8187830468917896170::1797949048::1797949172::1::::<><><>0<>0<>00645122653988a3348e82602ddb233e<>res://.godot/imported/btn_pressed.png-1c52f3d7a1ac046002b39e112447db82.ctex::
-field.png::CompressedTexture2D::1358868417660930102::1797949048::1797949172::1::::<><><>0<>0<>f4b69b8c05f62a91a35554dea4eb5b24<>res://.godot/imported/field.png-964838b41430f521680d761bcac2cb3f.ctex::
-panel.png::CompressedTexture2D::605084419923612371::1797949048::1797949172::1::::<><><>0<>0<>04391ad49bec0a2963e5172d0a2cdada<>res://.godot/imported/panel.png-4debde5d1941508c13098c29f52f1bf0.ctex::
-::res://ui/Icons/::1797950135
-Door.png::CompressedTexture2D::2769245113686800185::1797971698::1797950212::1::::<><><>0<>0<>8465cfe6f1a66446a6d191ba891289a0<>res://.godot/imported/Door.png-372e6ba490732582a700d87620ce5a4e.ctex::
+grid_builder.gd::GDScript::300251189982742123::1797950567::0::1::::<>GridMap<><>0<>0<><>::
+::res://ui/::1797950567
+bar.png::CompressedTexture2D::5606737242752716933::1797950567::1797950629::1::::<><><>0<>0<>f4fb92a581b5ae12859096a850820b9e<>res://.godot/imported/bar.png-dcef82aff7c224e35af87e30e38b2e85.ctex::
+btn_disabled.png::CompressedTexture2D::6292143083812867181::1797950567::1797950629::1::::<><><>0<>0<>a9b4f97f3e1f63483d2170f98005d7d1<>res://.godot/imported/btn_disabled.png-68278dd56850c2580c6b09a7d3c9f9b0.ctex::
+btn_hover.png::CompressedTexture2D::9024215880641909389::1797950567::1797950629::1::::<><><>0<>0<>0a68d1a1102b06bd05b2901bf64509ad<>res://.godot/imported/btn_hover.png-b1eae574f00ebabb5f7b35369a0f9324.ctex::
+btn_normal.png::CompressedTexture2D::4377132399432629505::1797950567::1797950629::1::::<><><>0<>0<>a5f16551f889fc6e38a6b39a1139f8a1<>res://.godot/imported/btn_normal.png-28ab6e68e8d5dc8699e79dee1cd95a4e.ctex::
+btn_pressed.png::CompressedTexture2D::8187830468917896170::1797950567::1797950629::1::::<><><>0<>0<>00645122653988a3348e82602ddb233e<>res://.godot/imported/btn_pressed.png-1c52f3d7a1ac046002b39e112447db82.ctex::
+field.png::CompressedTexture2D::1358868417660930102::1797950567::1797950629::1::::<><><>0<>0<>f4b69b8c05f62a91a35554dea4eb5b24<>res://.godot/imported/field.png-964838b41430f521680d761bcac2cb3f.ctex::
+panel.png::CompressedTexture2D::605084419923612371::1797950567::1797950629::1::::<><><>0<>0<>04391ad49bec0a2963e5172d0a2cdada<>res://.godot/imported/panel.png-4debde5d1941508c13098c29f52f1bf0.ctex::
+::res://ui/Icons/::1797950294
+brush.png::CompressedTexture2D::7154728074004238634::1797950567::1797950629::1::::<><><>0<>0<>349adfa60b55ffd35dd28675537fac4e<>res://.godot/imported/brush.png-cfc06fbb4d26c02aefa94ab7e31b6287.ctex::
+Door.png::CompressedTexture2D::2769245113686800185::1797950567::1797950212::1::::<><><>0<>0<>8465cfe6f1a66446a6d191ba891289a0<>res://.godot/imported/Door.png-372e6ba490732582a700d87620ce5a4e.ctex::
+eraser.png::CompressedTexture2D::2603285429564562787::1797950567::1797950629::1::::<><><>0<>0<>0002a164df42800e80d177bb08c29c4a<>res://.godot/imported/eraser.png-a7002ed2d2e86313037bc1123ec31c24.ctex::
+half.png::CompressedTexture2D::17238934539038116::1797950567::1797950629::1::::<><><>0<>0<>5948bfdfc3319aa861bc3354a3d22c2b<>res://.godot/imported/half.png-f255c3d45b8a74a1c7e1665800690a4c.ctex::
 HalfWall.png::CompressedTexture2D::7226463003558705371::1797971698::1797950212::1::::<><><>0<>0<>5f891d08871e8e47271fcf4807d2bef4<>res://.godot/imported/HalfWall.png-bf32150e697aa4f2631dac40f25c61a1.ctex::
-Wall.png::CompressedTexture2D::4176542873872386026::1797971698::1797950212::1::::<><><>0<>0<>368bb8894eb7c2aa20a5d87f816c12f5<>res://.godot/imported/Wall.png-0cb44deead02a2fb56395fb23e5dfbdf.ctex::
-Window.png::CompressedTexture2D::6841833253206788396::1797971698::1797950212::1::::<><><>0<>0<>1f4d0f758ce5ba01ff2533263c48d6b5<>res://.godot/imported/Window.png-9cef94193c639eca5c1e1c1c9bf98cc4.ctex::
+menu.png::CompressedTexture2D::1004897526049918383::1797950567::1797950629::1::::<><><>0<>0<>bf6f2e069134433cbf8cb6e237f61f7a<>res://.godot/imported/menu.png-14f684c4ec9626587d620bb323c3923d.ctex::
+Redo-circular-arrow .png::CompressedTexture2D::1257331457294898199::1797950284::1797950629::1::::<><><>0<>0<>d2340e0b078faf0885d44e7d97face41<>res://.godot/imported/Redo-circular-arrow .png-205a5a85e515850327ef70a97b611d74.ctex::
+redo.png::CompressedTexture2D::4065060663460585005::1797950567::1797950629::1::::<><><>0<>0<>160ce7c216331ab44874e82a09d9c349<>res://.godot/imported/redo.png-4e1920e9ee3ba435114a29341c2d5c71.ctex::
+undo-circular-arrow.png::CompressedTexture2D::3959419990228015287::1797950225::1797950629::1::::<><><>0<>0<>089f8454afddbc98fc78e91a7888080c<>res://.godot/imported/undo-circular-arrow.png-9ec0cbd6992314eb738f11e80801f2c9.ctex::
+undo.png::CompressedTexture2D::2089957170027577440::1797950567::1797950629::1::::<><><>0<>0<>170989282837162c1c072aa075a089ff<>res://.godot/imported/undo.png-2d59658219d05276ab648836741eaf6d.ctex::
+Wall.png::CompressedTexture2D::4176542873872386026::1797950567::1797950212::1::::<><><>0<>0<>368bb8894eb7c2aa20a5d87f816c12f5<>res://.godot/imported/Wall.png-0cb44deead02a2fb56395fb23e5dfbdf.ctex::
+Window.png::CompressedTexture2D::6841833253206788396::1797950567::1797950212::1::::<><><>0<>0<>1f4d0f758ce5ba01ff2533263c48d6b5<>res://.godot/imported/Window.png-9cef94193c639eca5c1e1c1c9bf98cc4.ctex::

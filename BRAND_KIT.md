@@ -50,3 +50,9 @@ Panels and buttons use square textures in `ui/` with one chamfered corner (top r
 - fonts/: font file
 - Scene/Build Area.tscn: layout and per-node overrides
 - Script/grid_builder.gd: open/close and intro animations
+
+## Current UI theme (temporary)
+
+Dark gray panels (#2B2B2B), white text, white outlines. The palette above is kept for later.
+
+Icons: white versions are in `ui/icons/` (generated from the originals in `ui/Icons/`, which are unchanged).

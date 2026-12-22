@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bujxgcm135w7e"
-path="res://.godot/imported/btn_erase.png-391a8308f27edfc84098049315592054.ctex"
+uid="uid://bwn8clqtg8jy2"
+path="res://.godot/imported/undo-circular-arrow.png-9ec0cbd6992314eb738f11e80801f2c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/btn_erase.png"
-dest_files=["res://.godot/imported/btn_erase.png-391a8308f27edfc84098049315592054.ctex"]
+source_file="res://ui/Icons/undo-circular-arrow.png"
+dest_files=["res://.godot/imported/undo-circular-arrow.png-9ec0cbd6992314eb738f11e80801f2c9.ctex"]
 
 [params]
 

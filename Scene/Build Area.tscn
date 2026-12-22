@@ -9,7 +9,16 @@
 [ext_resource type="Material" path="res://materials/ghost.tres" id="mat_ghost"]
 [ext_resource type="Material" path="res://materials/grid_overlay.tres" id="mat_grid"]
 [ext_resource type="Material" path="res://materials/hover_cell.tres" id="mat_hover"]
-[ext_resource type="Texture2D" uid="uid://bujxgcm135w7e" path="res://ui/btn_erase.png" id="tex_erase"]
+[ext_resource type="Texture2D" uid="uid://cl47e4twgggob" path="res://ui/bar.png" id="tex_bar"]
+[ext_resource type="Texture2D" uid="uid://c862lc6pyf0li" path="res://ui/icons/brush.png" id="tex_brush"]
+[ext_resource type="Texture2D" uid="uid://bfppcef1k6hhx" path="res://ui/icons/door.png" id="tex_door"]
+[ext_resource type="Texture2D" uid="uid://bddby3wwhg1p4" path="res://ui/icons/eraser.png" id="tex_eraser"]
+[ext_resource type="Texture2D" uid="uid://il6mxdvad2s" path="res://ui/icons/half.png" id="tex_half"]
+[ext_resource type="Texture2D" uid="uid://ok1rr3yt6sb4" path="res://ui/icons/menu.png" id="tex_menu"]
+[ext_resource type="Texture2D" uid="uid://bx6e7qh0njqdp" path="res://ui/icons/redo.png" id="tex_redo"]
+[ext_resource type="Texture2D" uid="uid://41nj3mo5iqb5" path="res://ui/icons/undo.png" id="tex_undo"]
+[ext_resource type="Texture2D" uid="uid://b0rfby43o2y15" path="res://ui/icons/wall.png" id="tex_wall"]
+[ext_resource type="Texture2D" uid="uid://c4qh82ffrcmsy" path="res://ui/icons/window.png" id="tex_window"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_dark"]
 sky_top_color = Color(0.01, 0.01, 0.02, 1)
@@ -41,16 +50,16 @@ size = Vector2(80, 80)
 [sub_resource type="PlaneMesh" id="PlaneMesh_hover"]
 material = ExtResource("mat_hover")
 
-[sub_resource type="StyleBoxTexture" id="btn_erase"]
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
-texture = ExtResource("tex_erase")
-texture_margin_left = 14.0
-texture_margin_top = 14.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
+[sub_resource type="StyleBoxTexture" id="bar_bg"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("tex_bar")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
 [node name="Node3D" type="Node3D" unique_id=1240016033]
 
@@ -95,9 +104,16 @@ material_override = ExtResource("mat_erase")
 [node name="GridMap" type="GridMap" parent="." unique_id=17968432]
 mesh_library = ExtResource("3_models")
 data = {
-"cells": PackedInt32Array(65517, 65516, 589824, 65518, 65516, 589824, 65519, 65516, 589824, 65520, 65516, 589824, 65521, 65516, 589824, 65522, 65516, 589824, 65523, 65516, 589824, 65524, 65516, 589824, 65525, 65516, 589824, 65516, 65517, 983042, 65516, 65518, 983042, 65516, 65519, 983042, 65516, 65520, 983042, 65516, 65521, 983042, 65516, 65522, 983042, 65516, 65523, 983042, 65516, 65524, 983042, 65516, 65525, 983042, 65516, 65526, 983042, 65516, 65527, 983042, 65516, 65528, 983042, 65516, 65529, 983042, 65516, 65530, 983042, 65516, 65531, 983042, 65516, 65532, 983042, 65516, 65533, 983042, 65516, 65534, 983042, 65516, 65535, 983042, 65516, 0, 983042, 65516, 1, 983042, 65516, 2, 983042, 65516, 3, 983042, 65516, 4, 983042, 65516, 5, 983042, 65516, 6, 983042, 65516, 7, 983042, 65516, 8, 983042, 65516, 9, 983042, 65516, 10, 983042, 65516, 11, 983042, 65516, 12, 983042, 65516, 13, 983042, 65516, 14, 983042, 65516, 15, 983042, 65516, 16, 983042, 65516, 17, 983042, 65516, 18, 983042, 19, 65517, 983040, 19, 65518, 983040, 19, 65519, 983040, 19, 65520, 983040, 19, 65521, 983040, 19, 65522, 983040, 19, 65523, 983040, 19, 65524, 983040, 19, 65525, 983040, 19, 65526, 983040, 19, 65527, 983040, 19, 65528, 983040, 19, 65529, 983040, 19, 65530, 983040, 19, 65531, 983040, 19, 65532, 983040, 19, 65533, 983040, 19, 65534, 983040, 19, 65535, 983040, 19, 0, 983040, 19, 1, 983040, 19, 2, 983040, 19, 3, 983040, 19, 4, 983040, 19, 5, 983040, 19, 6, 983040, 19, 7, 983040, 19, 8, 983040, 19, 9, 983040, 19, 10, 983040, 19, 11, 983040, 19, 12, 983040, 19, 13, 983040, 19, 14, 983040, 19, 15, 983040, 19, 16, 983040, 19, 17, 983040, 19, 18, 983040, 65517, 19, 1441795, 65518, 19, 1441795, 65519, 19, 1441795, 65520, 19, 1441795, 65521, 19, 1441795, 65522, 19, 1441795, 65523, 19, 1441795, 65524, 19, 1441795, 65525, 19, 1441795, 65526, 19, 1441795, 65527, 19, 1441795, 65528, 19, 1441795, 65529, 19, 1441795, 65530, 19, 1441795, 65531, 19, 1441795, 65532, 19, 1441795, 65533, 19, 1441795, 65534, 19, 1441795, 65535, 19, 1441795, 0, 19, 1441795, 1, 19, 1441795, 2, 19, 1441795, 3, 19, 1441795, 4, 19, 1441795, 5, 19, 1441795, 6, 19, 1441795, 7, 19, 1441795, 8, 19, 1441795, 9, 19, 1441795, 10, 19, 1441795, 11, 19, 1441795, 12, 19, 1441795, 13, 19, 1441795, 14, 19, 1441795, 15, 19, 1441795, 16, 19, 1441795, 17, 19, 1441795, 18, 19, 1441795, 65526, 65516, 589824, 65527, 65516, 589824, 65528, 65516, 589824, 65529, 65516, 589824, 65530, 65516, 589824, 65531, 65516, 589824, 65532, 65516, 589824, 65533, 65516, 589824, 65534, 65516, 589824, 65535, 65516, 589824, 0, 65516, 589824, 1, 65516, 589824, 2, 65516, 589824, 3, 65516, 589824, 4, 65516, 589824, 5, 65516, 589824, 9, 65516, 589824, 10, 65516, 589824, 11, 65516, 589824, 12, 65516, 589824, 13, 65516, 589824, 14, 65516, 589824, 15, 65516, 589824, 6, 65516, 589824, 7, 65516, 589824, 8, 65516, 589824, 16, 65516, 589824, 17, 65516, 589824, 18, 65516, 589824)
+"cells": PackedInt32Array(65516, 65535, 983042)
 }
 script = ExtResource("4_builder")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Walls" type="GridMap" parent="." unique_id=956555756]
+mesh_library = ExtResource("3_models")
+data = {
+"cells": PackedInt32Array(65517, 65516, 589824, 65518, 65516, 589824, 65519, 65516, 589824, 65520, 65516, 589824, 65521, 65516, 589824, 65522, 65516, 589824, 65523, 65516, 589824, 65524, 65516, 589824, 65525, 65516, 589824, 65516, 65517, 983042, 65516, 65518, 983042, 65516, 65519, 983042, 65516, 65520, 983042, 65516, 65521, 983042, 65516, 65522, 983042, 65516, 65523, 983042, 65516, 65524, 983042, 65516, 65525, 983042, 65516, 65526, 983042, 65516, 65527, 983042, 65516, 65528, 983042, 65516, 65529, 983042, 65516, 65530, 983042, 65516, 65531, 983042, 65516, 65532, 983042, 65516, 65533, 983042, 65516, 65534, 983042, 65516, 65535, 983042, 65516, 0, 983042, 65516, 1, 983042, 65516, 2, 983042, 65516, 3, 983042, 65516, 4, 983042, 65516, 5, 983042, 65516, 6, 983042, 65516, 7, 983042, 65516, 8, 983042, 65516, 9, 983042, 65516, 10, 983042, 65516, 11, 983042, 65516, 12, 983042, 65516, 13, 983042, 65516, 14, 983042, 65516, 15, 983042, 65516, 16, 983042, 65516, 17, 983042, 65516, 18, 983042, 19, 65517, 983040, 19, 65518, 983040, 19, 65519, 983040, 19, 65520, 983040, 19, 65521, 983040, 19, 65522, 983040, 19, 65523, 983040, 19, 65524, 983040, 19, 65525, 983040, 19, 65526, 983040, 19, 65527, 983040, 19, 65528, 983040, 19, 65529, 983040, 19, 65530, 983040, 19, 65531, 983040, 19, 65532, 983040, 19, 65533, 983040, 19, 65534, 983040, 19, 65535, 983040, 19, 0, 983040, 19, 1, 983040, 19, 2, 983040, 19, 3, 983040, 19, 4, 983040, 19, 5, 983040, 19, 6, 983040, 19, 7, 983040, 19, 8, 983040, 19, 9, 983040, 19, 10, 983040, 19, 11, 983040, 19, 12, 983040, 19, 13, 983040, 19, 14, 983040, 19, 15, 983040, 19, 16, 983040, 19, 17, 983040, 19, 18, 983040, 65517, 19, 1441795, 65518, 19, 1441795, 65519, 19, 1441795, 65520, 19, 1441795, 65521, 19, 1441795, 65522, 19, 1441795, 65523, 19, 1441795, 65524, 19, 1441795, 65525, 19, 1441795, 65526, 19, 1441795, 65527, 19, 1441795, 65528, 19, 1441795, 65529, 19, 1441795, 65530, 19, 1441795, 65531, 19, 1441795, 65532, 19, 1441795, 65533, 19, 1441795, 65534, 19, 1441795, 65535, 19, 1441795, 0, 19, 1441795, 1, 19, 1441795, 2, 19, 1441795, 3, 19, 1441795, 4, 19, 1441795, 5, 19, 1441795, 6, 19, 1441795, 7, 19, 1441795, 8, 19, 1441795, 9, 19, 1441795, 10, 19, 1441795, 11, 19, 1441795, 12, 19, 1441795, 13, 19, 1441795, 14, 19, 1441795, 15, 19, 1441795, 16, 19, 1441795, 17, 19, 1441795, 18, 19, 1441795, 65526, 65516, 589824, 65527, 65516, 589824, 65528, 65516, 589824, 65529, 65516, 589824, 65530, 65516, 589824, 65531, 65516, 589824, 65532, 65516, 589824, 65533, 65516, 589824, 65534, 65516, 589824, 65535, 65516, 589824, 0, 65516, 589824, 1, 65516, 589824, 2, 65516, 589824, 3, 65516, 589824, 4, 65516, 589824, 5, 65516, 589824, 9, 65516, 589824, 10, 65516, 589824, 11, 65516, 589824, 12, 65516, 589824, 13, 65516, 589824, 14, 65516, 589824, 15, 65516, 589824, 6, 65516, 589824, 7, 65516, 589824, 8, 65516, 589824, 16, 65516, 589824, 17, 65516, 589824, 18, 65516, 589824)
+}
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1373865198]
@@ -112,185 +128,173 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("5_theme")
 
-[node name="TopBar" type="PanelContainer" parent="UI/Root" unique_id=1373865200]
+[node name="TopBar" type="PanelContainer" parent="UI/Root" unique_id=2000000101]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = 60.0
-grow_horizontal = 2
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 38.0
+theme_override_styles/panel = SubResource("bar_bg")
 
-[node name="Row" type="HBoxContainer" parent="UI/Root/TopBar" unique_id=1373865201]
+[node name="Row" type="HBoxContainer" parent="UI/Root/TopBar" unique_id=2000000102]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 4
 
-[node name="Brand" type="Label" parent="UI/Root/TopBar/Row" unique_id=1373865202]
+[node name="Brand" type="Label" parent="UI/Root/TopBar/Row" unique_id=2000000103]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("font_main")
-theme_override_font_sizes/font_size = 20
-text = "Arena Builder"
-
-[node name="Spacer" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865209]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PlaceBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865204]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(104, 36)
-layout_mode = 2
-focus_mode = 0
-toggle_mode = true
-text = "Place"
-
-[node name="EraseBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865205]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(104, 36)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/pressed = SubResource("btn_erase")
-theme_override_styles/hover_pressed = SubResource("btn_erase")
-toggle_mode = true
-text = "Erase"
-
-[node name="Gap1" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865203]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-
-[node name="UndoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865207]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 36)
-layout_mode = 2
-focus_mode = 0
-text = "Undo"
-
-[node name="RedoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865208]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 36)
-layout_mode = 2
-focus_mode = 0
-text = "Redo"
-
-[node name="RedoBtn2" type="Button" parent="UI/Root/TopBar/Row" unique_id=1167635434]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 36)
-layout_mode = 2
-focus_mode = 0
-text = "Redo"
-
-[node name="Gap2" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865206]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-
-[node name="MenuBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=1373865210]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(104, 36)
-layout_mode = 2
-focus_mode = 0
-text = "Menu"
-
-[node name="LeftPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865211]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 12.0
-offset_top = 84.0
-offset_right = 276.0
-offset_bottom = 420.0
-
-[node name="LeftBox" type="VBoxContainer" parent="UI/Root/LeftPanel" unique_id=1373865212]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="PiecesLabel" type="Label" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865213]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
-theme_override_fonts/font = ExtResource("font_main")
 theme_override_font_sizes/font_size = 12
-text = "PIECES"
+text = "BUILDER"
 
-[node name="WallRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865214]
+[node name="Gap1" type="Control" parent="UI/Root/TopBar/Row" unique_id=2000000104]
+custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
 
-[node name="WallSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/WallRow" unique_id=1373865215]
-custom_minimum_size = Vector2(12, 36)
-layout_mode = 2
-color = Color(0.8, 0.24, 0.22, 1)
-
-[node name="WallBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/WallRow" unique_id=1373865216]
+[node name="PlaceBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=2000000105]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(30, 22)
 layout_mode = 2
-size_flags_horizontal = 3
+tooltip_text = "Place"
 focus_mode = 0
 toggle_mode = true
+icon = ExtResource("tex_brush")
+icon_alignment = 1
+expand_icon = true
+
+[node name="EraseBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=2000000106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 22)
+layout_mode = 2
+tooltip_text = "Erase"
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("tex_eraser")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Gap2" type="Control" parent="UI/Root/TopBar/Row" unique_id=2000000107]
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+
+[node name="UndoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=2000000108]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 22)
+layout_mode = 2
+tooltip_text = "Undo (Ctrl+Z)"
+focus_mode = 0
+icon = ExtResource("tex_undo")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RedoBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=2000000109]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 22)
+layout_mode = 2
+tooltip_text = "Redo (Ctrl+Shift+Z)"
+focus_mode = 0
+icon = ExtResource("tex_redo")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Spacer" type="Control" parent="UI/Root/TopBar/Row" unique_id=2000000110]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuBtn" type="Button" parent="UI/Root/TopBar/Row" unique_id=2000000111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 22)
+layout_mode = 2
+tooltip_text = "Menu (Esc)"
+focus_mode = 0
+icon = ExtResource("tex_menu")
+icon_alignment = 1
+expand_icon = true
+
+[node name="LeftPanel" type="PanelContainer" parent="UI/Root" unique_id=2000000112]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -274.0
+offset_right = 58.0
+offset_bottom = -115.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("bar_bg")
+
+[node name="LeftBox" type="VBoxContainer" parent="UI/Root/LeftPanel" unique_id=2000000113]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="WallBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000114]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("tex_wall")
+icon_alignment = 1
+expand_icon = true
+
+[node name="DoorBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000115]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("tex_door")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HalfBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000116]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("tex_half")
+icon_alignment = 1
+expand_icon = true
+
+[node name="WindowBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("tex_window")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Sep1" type="HSeparator" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000118]
+layout_mode = 2
+
+[node name="OrientBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=2000000119]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(34, 22)
+layout_mode = 2
+tooltip_text = "Side"
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "Front"
+
+[node name="ToolTip" type="PanelContainer" parent="UI/Root" unique_id=2000000120]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("bar_bg")
+
+[node name="TipText" type="Label" parent="UI/Root/ToolTip" unique_id=2000000121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Wall"
-
-[node name="DoorRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865217]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="DoorSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/DoorRow" unique_id=1373865218]
-custom_minimum_size = Vector2(12, 36)
-layout_mode = 2
-color = Color(0.55, 0.35, 0.16, 1)
-
-[node name="DoorBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/DoorRow" unique_id=1373865219]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-toggle_mode = true
-text = "Door Frame"
-
-[node name="HalfRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865220]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="HalfSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/HalfRow" unique_id=1373865221]
-custom_minimum_size = Vector2(12, 36)
-layout_mode = 2
-color = Color(0.92, 0.8, 0.24, 1)
-
-[node name="HalfBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/HalfRow" unique_id=1373865222]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-toggle_mode = true
-text = "Half Wall"
-
-[node name="WindowRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865223]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="WindowSwatch" type="ColorRect" parent="UI/Root/LeftPanel/LeftBox/WindowRow" unique_id=1373865224]
-custom_minimum_size = Vector2(12, 36)
-layout_mode = 2
-color = Color(0.25, 0.74, 0.92, 1)
-
-[node name="WindowBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox/WindowRow" unique_id=1373865225]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-toggle_mode = true
-text = "Window"
-
-[node name="Sep1" type="HSeparator" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865226]
-layout_mode = 2
-
-[node name="OrientBtn" type="Button" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865227]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-focus_mode = 0
-text = "Side: Front"
 
 [node name="StatusLabel" type="Label" parent="UI/Root" unique_id=1373865228]
 unique_name_in_owner = true
@@ -305,7 +309,7 @@ offset_right = 260.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.953, 0.914, 0.824, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Ready"
 horizontal_alignment = 1
 
@@ -318,7 +322,7 @@ offset_top = -84.0
 offset_right = 520.0
 offset_bottom = -14.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Q / E turn    W S A D move    Z / C up and down    Tab look    Esc menu
 R side    1-4 pieces    Ctrl+Z undo    Ctrl+Shift+Z redo    Ctrl+S save"
 
@@ -343,7 +347,7 @@ theme_override_constants/separation = 10
 
 [node name="MenuTitle" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865232]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.953, 0.914, 0.824, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("font_main")
 theme_override_font_sizes/font_size = 20
 text = "Menu"
@@ -361,7 +365,7 @@ layout_mode = 2
 
 [node name="SaveLabel" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865235]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("font_main")
 theme_override_font_sizes/font_size = 12
 text = "SAVE / LOAD"
