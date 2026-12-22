@@ -1,10 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://bhev45rdk388l"]
+[gd_scene format=3 uid="uid://bhev45rdk388l"]
 
-[ext_resource type="Texture2D" uid="uid://cyn462rhwtewi" path="res://images.jpeg" id="1_fh4n8"]
-[ext_resource type="Texture2D" uid="uid://byon587yog1t0" path="res://Grid.png" id="2_grid"]
+[ext_resource type="Texture2D" uid="uid://c0js6ypm0jiwn" path="res://Grid.png" id="2_grid"]
 [ext_resource type="MeshLibrary" uid="uid://b0wbglc14llqx" path="res://Models.tres" id="3_models"]
 [ext_resource type="Script" uid="uid://ejpdf1m751l4" path="res://Script/grid_builder.gd" id="4_builder"]
-[ext_resource type="Theme" path="res://theme.tres" id="5_theme"]
+[ext_resource type="Theme" uid="uid://bgtwje8vhjyuo" path="res://theme.tres" id="5_theme"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_dark"]
 sky_top_color = Color(0.01, 0.01, 0.02, 1)
@@ -26,17 +25,20 @@ fog_light_color = Color(0.03, 0.03, 0.04, 1)
 fog_density = 0.012
 
 [sub_resource type="StandardMaterial3D" id="Mat_concrete"]
-albedo_texture = ExtResource("1_fh4n8")
+albedo_texture = ExtResource("2_grid")
 uv1_scale = Vector3(20, 20, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 material = SubResource("Mat_concrete")
 size = Vector2(80, 80)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_owt8q"]
+load_path = "res://.godot/imported/Grid.png-2111b632e1715715316a25911ba3fa72.s3tc.ctex"
+
 [sub_resource type="StandardMaterial3D" id="Mat_grid"]
 transparency = 1
 shading_mode = 0
-albedo_texture = ExtResource("2_grid")
+albedo_texture = SubResource("CompressedTexture2D_owt8q")
 uv1_scale = Vector3(3.3333, 3.3333, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
@@ -50,7 +52,6 @@ albedo_color = Color(1, 1, 1, 0.12)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hover"]
 material = SubResource("Mat_hover")
-size = Vector2(2, 2)
 
 [sub_resource type="StandardMaterial3D" id="Mat_ghost"]
 transparency = 1
@@ -60,18 +61,18 @@ albedo_color = Color(0.3, 0.9, 1, 0.45)
 [sub_resource type="StandardMaterial3D" id="Mat_erase"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(1, 0.25, 0.25, 0.55)
+albedo_color = Color(1, 0.2509804, 0.2509804, 0.8784314)
 
 [sub_resource type="StyleBoxFlat" id="Style_erase"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
 bg_color = Color(0.82, 0.24, 0.24, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
 
 [node name="Node3D" type="Node3D" unique_id=1240016033]
 
@@ -92,10 +93,11 @@ shadow_enabled = true
 omni_range = 45.0
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=2147324220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023851395, -0.047662504, 0.068573)
 mesh = SubResource("PlaneMesh_floor")
 
 [node name="GridOverlay" type="MeshInstance3D" parent="." unique_id=2147324221]
+visible = false
 mesh = SubResource("PlaneMesh_grid")
 
 [node name="HoverCell" type="MeshInstance3D" parent="." unique_id=2147324222]
@@ -110,27 +112,30 @@ material_override = SubResource("Mat_ghost")
 
 [node name="EraseGhost" type="MeshInstance3D" parent="." unique_id=2147324224]
 unique_name_in_owner = true
-visible = false
 material_override = SubResource("Mat_erase")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=17968432]
 mesh_library = ExtResource("3_models")
-cell_size = Vector3(2, 2, 2)
+data = {
+"cells": PackedInt32Array(65517, 65516, 589824, 65518, 65516, 589824, 65519, 65516, 589824, 65520, 65516, 589824, 65521, 65516, 589824, 65522, 65516, 589824, 65523, 65516, 589824, 65524, 65516, 589824, 65525, 65516, 589824, 65516, 65517, 983042, 65516, 65518, 983042, 65516, 65519, 983042, 65516, 65520, 983042, 65516, 65521, 983042, 65516, 65522, 983042, 65516, 65523, 983042, 65516, 65524, 983042, 65516, 65525, 983042, 65516, 65526, 983042, 65516, 65527, 983042, 65516, 65528, 983042, 65516, 65529, 983042, 65516, 65530, 983042, 65516, 65531, 983042, 65516, 65532, 983042, 65516, 65533, 983042, 65516, 65534, 983042, 65516, 65535, 983042, 65516, 0, 983042, 65516, 1, 983042, 65516, 2, 983042, 65516, 3, 983042, 65516, 4, 983042, 65516, 5, 983042, 65516, 6, 983042, 65516, 7, 983042, 65516, 8, 983042, 65516, 9, 983042, 65516, 10, 983042, 65516, 11, 983042, 65516, 12, 983042, 65516, 13, 983042, 65516, 14, 983042, 65516, 15, 983042, 65516, 16, 983042, 65516, 17, 983042, 65516, 18, 983042, 19, 65517, 983040, 19, 65518, 983040, 19, 65519, 983040, 19, 65520, 983040, 19, 65521, 983040, 19, 65522, 983040, 19, 65523, 983040, 19, 65524, 983040, 19, 65525, 983040, 19, 65526, 983040, 19, 65527, 983040, 19, 65528, 983040, 19, 65529, 983040, 19, 65530, 983040, 19, 65531, 983040, 19, 65532, 983040, 19, 65533, 983040, 19, 65534, 983040, 19, 65535, 983040, 19, 0, 983040, 19, 1, 983040, 19, 2, 983040, 19, 3, 983040, 19, 4, 983040, 19, 5, 983040, 19, 6, 983040, 19, 7, 983040, 19, 8, 983040, 19, 9, 983040, 19, 10, 983040, 19, 11, 983040, 19, 12, 983040, 19, 13, 983040, 19, 14, 983040, 19, 15, 983040, 19, 16, 983040, 19, 17, 983040, 19, 18, 983040, 65517, 19, 1441795, 65518, 19, 1441795, 65519, 19, 1441795, 65520, 19, 1441795, 65521, 19, 1441795, 65522, 19, 1441795, 65523, 19, 1441795, 65524, 19, 1441795, 65525, 19, 1441795, 65526, 19, 1441795, 65527, 19, 1441795, 65528, 19, 1441795, 65529, 19, 1441795, 65530, 19, 1441795, 65531, 19, 1441795, 65532, 19, 1441795, 65533, 19, 1441795, 65534, 19, 1441795, 65535, 19, 1441795, 0, 19, 1441795, 1, 19, 1441795, 2, 19, 1441795, 3, 19, 1441795, 4, 19, 1441795, 5, 19, 1441795, 6, 19, 1441795, 7, 19, 1441795, 8, 19, 1441795, 9, 19, 1441795, 10, 19, 1441795, 11, 19, 1441795, 12, 19, 1441795, 13, 19, 1441795, 14, 19, 1441795, 15, 19, 1441795, 16, 19, 1441795, 17, 19, 1441795, 18, 19, 1441795, 65526, 65516, 589824, 65527, 65516, 589824, 65528, 65516, 589824, 65529, 65516, 589824, 65530, 65516, 589824, 65531, 65516, 589824, 65532, 65516, 589824, 65533, 65516, 589824, 65534, 65516, 589824, 65535, 65516, 589824, 0, 65516, 589824, 1, 65516, 589824, 2, 65516, 589824, 3, 65516, 589824, 4, 65516, 589824, 5, 65516, 589824, 9, 65516, 589824, 10, 65516, 589824, 11, 65516, 589824, 12, 65516, 589824, 13, 65516, 589824, 14, 65516, 589824, 15, 65516, 589824, 6, 65516, 589824, 7, 65516, 589824, 8, 65516, 589824, 16, 65516, 589824, 17, 65516, 589824, 18, 65516, 589824)
+}
 script = ExtResource("4_builder")
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1373865198]
 
 [node name="Root" type="Control" parent="UI" unique_id=1373865199]
-theme = ExtResource("5_theme")
-mouse_filter = 2
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_theme")
 
 [node name="TopBar" type="PanelContainer" parent="UI/Root" unique_id=1373865200]
-mouse_filter = 0
+layout_mode = 0
 anchor_right = 1.0
 offset_left = 12.0
 offset_top = 12.0
@@ -164,10 +169,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(104, 36)
 layout_mode = 2
 focus_mode = 0
-toggle_mode = true
-text = "Erase"
 theme_override_styles/pressed = SubResource("Style_erase")
 theme_override_styles/hover_pressed = SubResource("Style_erase")
+toggle_mode = true
+text = "Erase"
 
 [node name="Gap2" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865206]
 custom_minimum_size = Vector2(16, 0)
@@ -199,7 +204,7 @@ focus_mode = 0
 text = "Menu"
 
 [node name="LeftPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865211]
-mouse_filter = 0
+layout_mode = 0
 offset_left = 12.0
 offset_top = 84.0
 offset_right = 276.0
@@ -298,6 +303,7 @@ text = "Side: Front"
 
 [node name="StatusLabel" type="Label" parent="UI/Root" unique_id=1373865228]
 unique_name_in_owner = true
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -308,11 +314,12 @@ offset_right = 260.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
-horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
 text = "Ready"
+horizontal_alignment = 1
 
 [node name="ControlsLabel" type="Label" parent="UI/Root" unique_id=1373865229]
+layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
@@ -327,7 +334,7 @@ R side    1-4 pieces    Ctrl+Z undo    Ctrl+Shift+Z redo    Ctrl+S save"
 [node name="MenuPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865230]
 unique_name_in_owner = true
 visible = false
-mouse_filter = 0
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -345,9 +352,9 @@ theme_override_constants/separation = 10
 
 [node name="MenuTitle" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865232]
 layout_mode = 2
-horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Menu"
+horizontal_alignment = 1
 
 [node name="ResumeBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865233]
 unique_name_in_owner = true
@@ -368,8 +375,8 @@ text = "SAVE / LOAD"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
-placeholder_text = "Map name"
 text = "my_map"
+placeholder_text = "Map name"
 
 [node name="SaveBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865237]
 unique_name_in_owner = true
