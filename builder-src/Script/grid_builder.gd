@@ -7,7 +7,30 @@ const LETTERS := ["W", "D", "S", "H"]
 const EMPTY_CODE := "O"
 const FORMAT_TAG := "LTA1"
 const BAD_CODE := -2
-const LIMIT := 999
+const IMPORT_WAIT := 120.0
+const BRIDGE_JS := """
+window.ltaFileText = "";
+window.ltaFileName = "";
+window.ltaPickFile = function () {
+  var input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".txt,.json,text/plain";
+  input.onchange = function () {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      window.ltaFileName = file.name;
+      window.ltaFileText = reader.result;
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+};
+"""
+const DEFAULT_LIMIT := 999
+const CONFIG_PATH := "config.json"
+const PIECE_KEYS := ["wall", "door", "half", "window"]
 const PIECE_NAMES := ["Wall", "Door Frame", "Half Wall", "Window"]
 const SIDE_NAMES := ["Front", "Right", "Back", "Left"]
 const TOOL_PLACE := 0
@@ -31,6 +54,7 @@ const HOVER_Y := 0.02
 @onready var place_ghost: MeshInstance3D = %PlaceGhost
 @onready var erase_ghost: MeshInstance3D = %EraseGhost
 @onready var piece_buttons: Array[Button] = [%WallBtn, %DoorBtn, %HalfBtn, %WindowBtn]
+@onready var config_request: HTTPRequest = %ConfigRequest
 @onready var orient_button: Button = %OrientBtn
 @onready var place_button: Button = %PlaceBtn
 @onready var erase_button: Button = %EraseBtn
@@ -52,6 +76,7 @@ const HOVER_Y := 0.02
 @onready var tip_text: Label = %TipText
 @onready var cell_label: Label = %CellLabel
 @onready var folder_button: Button = %FolderBtn
+@onready var import_button: Button = %ImportBtn
 
 # ── State ──
 var yaw := 0.0
@@ -66,6 +91,9 @@ var menu_open := false
 var painting := false
 var undo_stack: Array = []
 var redo_stack: Array = []
+var limits := [DEFAULT_LIMIT, DEFAULT_LIMIT, DEFAULT_LIMIT, DEFAULT_LIMIT]
+var enabled := [true, true, true, true]
+var import_time_left := 0.0
 var menu_tween: Tween
 
 
@@ -88,6 +116,16 @@ func _ready() -> void:
 	load_button.pressed.connect(_on_load)
 	new_button.pressed.connect(_on_new)
 	folder_button.pressed.connect(_on_open_folder)
+	config_request.request_completed.connect(_on_config_loaded)
+	import_button.pressed.connect(_on_import)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(BRIDGE_JS, true)
+		folder_button.visible = false
+		load_button.visible = false
+		load_option.visible = false
+	else:
+		import_button.visible = false
+	_load_config()
 	quit_button.pressed.connect(get_tree().quit)
 	_recount()
 	_select(0)
@@ -115,6 +153,8 @@ func _intro() -> void:
 
 
 func _process(delta: float) -> void:
+	if import_time_left > 0.0:
+		_poll_import(delta)
 	if not menu_open and not (Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META)):
 		var input := Vector3.ZERO
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
@@ -256,6 +296,8 @@ func _item() -> int:
 
 
 func _select(i: int) -> void:
+	if not enabled[i]:
+		return
 	piece = i
 	for j in 4:
 		piece_buttons[j].button_pressed = (j == i)
@@ -278,9 +320,47 @@ func _recount() -> void:
 	_refresh_counts()
 
 
+# ── Settings ──
+func _load_config() -> void:
+	if OS.has_feature("web"):
+		var base := str(JavaScriptBridge.eval("new URL('" + CONFIG_PATH + "', window.location.href).href", true))
+		var url := base + "?t=" + str(Time.get_unix_time_from_system())
+		if config_request.request(url) != OK:
+			_set_status("Could not load builder settings")
+	else:
+		_apply_config(FileAccess.get_file_as_string("res://" + CONFIG_PATH))
+
+
+func _on_config_loaded(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result != HTTPRequest.RESULT_SUCCESS or code != 200:
+		_set_status("Could not load builder settings")
+		return
+	_apply_config(body.get_string_from_utf8())
+
+
+func _apply_config(text: String) -> void:
+	var data = JSON.parse_string(text)
+	if not data is Dictionary or not data.has("pieces") or not data["pieces"] is Dictionary:
+		_set_status("Builder settings are damaged, using defaults")
+		return
+	var pieces: Dictionary = data["pieces"]
+	for i in 4:
+		var entry = pieces.get(PIECE_KEYS[i], {})
+		if entry is Dictionary:
+			enabled[i] = bool(entry.get("enabled", true))
+			limits[i] = clampi(int(entry.get("limit", DEFAULT_LIMIT)), 0, DEFAULT_LIMIT)
+		piece_buttons[i].visible = enabled[i]
+	if not enabled[piece]:
+		for i in 4:
+			if enabled[i]:
+				_select(i)
+				break
+	_refresh_counts()
+
+
 # ── Tooltip ──
 func _show_tip(i: int) -> void:
-	tip_text.text = "%s   %d / %d" % [PIECE_NAMES[i], counts[i], LIMIT]
+	tip_text.text = "%s   %d / %d" % [PIECE_NAMES[i], counts[i], limits[i]]
 	tooltip.visible = true
 	tooltip.reset_size()
 	var b := piece_buttons[i]
@@ -327,9 +407,11 @@ func _can_place(cell: Vector3i) -> bool:
 	var old := get_cell_item(cell)
 	if old == _item():
 		return false
+	if not enabled[piece]:
+		return false
 	if old != INVALID_CELL_ITEM and old / 4 == piece:
 		return true
-	return counts[piece] < LIMIT
+	return counts[piece] < limits[piece]
 
 
 func _apply_at(screen: Vector2) -> void:
@@ -342,8 +424,8 @@ func _apply_at(screen: Vector2) -> void:
 	var new_item := INVALID_CELL_ITEM
 	if tool == TOOL_PLACE:
 		if not _can_place(cell):
-			if counts[piece] >= LIMIT and old != _item():
-				_set_status("Limit of %d reached for %s" % [LIMIT, PIECE_NAMES[piece]])
+			if enabled[piece] and counts[piece] >= limits[piece] and old != _item():
+				_set_status("Limit of %d reached for %s" % [limits[piece], PIECE_NAMES[piece]])
 			return
 		new_item = _item()
 	elif old == INVALID_CELL_ITEM:
@@ -455,6 +537,10 @@ func _on_save() -> void:
 	if map_name == "":
 		map_name = DEFAULT_NAME
 	name_edit.text = map_name
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(_to_text().to_utf8_buffer(), map_name + ".txt", "text/plain")
+		_set_status("Downloaded '%s.txt'" % map_name)
+		return
 	DirAccess.make_dir_recursive_absolute(MAPS_DIR)
 	var f := FileAccess.open(_map_path(map_name + ".txt"), FileAccess.WRITE)
 	if f == null:
@@ -566,11 +652,16 @@ func _load_file(file_name: String) -> void:
 	if not FileAccess.file_exists(path):
 		_set_status("Map not found: " + file_name)
 		return
-	var text := FileAccess.get_file_as_string(path)
-	var cells = _cells_from_json(text) if file_name.ends_with(".json") else _from_text(text)
+	if _import_text(FileAccess.get_file_as_string(path), file_name):
+		_set_menu(false)
+
+
+func _import_text(text: String, file_name: String) -> bool:
+	var lower := file_name.to_lower()
+	var cells = _cells_from_json(text) if lower.ends_with(".json") else _from_text(text)
 	if cells == null:
 		_set_status("Map file is damaged: " + file_name)
-		return
+		return false
 	undo_stack.clear()
 	redo_stack.clear()
 	clear()
@@ -579,7 +670,26 @@ func _load_file(file_name: String) -> void:
 	_recount()
 	name_edit.text = file_name.get_basename()
 	_set_status("Loaded '%s' (%d tiles)" % [file_name, cells.size()])
-	_set_menu(false)
+	return true
+
+
+func _on_import() -> void:
+	JavaScriptBridge.eval("window.ltaPickFile()", true)
+	import_time_left = IMPORT_WAIT
+	_set_status("Choose a map file")
+
+
+func _poll_import(delta: float) -> void:
+	import_time_left -= delta
+	var text = JavaScriptBridge.eval("window.ltaFileText", true)
+	if text is String and text != "":
+		var file_name := str(JavaScriptBridge.eval("window.ltaFileName", true))
+		JavaScriptBridge.eval("window.ltaFileText = ''", true)
+		import_time_left = 0.0
+		if _import_text(text, file_name):
+			_set_menu(false)
+	elif import_time_left <= 0.0:
+		_set_status("Import cancelled")
 
 
 func _on_open_folder() -> void:

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://pywbj0vesent"]
 
-[ext_resource type="Texture2D" uid="uid://c0js6ypm0jiwn" path="res://ui/Grid.png" id="tex_grid"]
+[ext_resource type="Texture2D" uid="uid://c0js6ypm0jiwn" path="res://Grid.png" id="tex_grid"]
 
 [resource]
 transparency = 1

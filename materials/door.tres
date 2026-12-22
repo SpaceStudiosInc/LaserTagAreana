@@ -1,8 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://db3h6kricltl4"]
-
-[ext_resource type="Texture2D" uid="uid://dj2qbjbbogwlg" path="res://materials/PlasticTexture.png" id="1_o0jtr"]
-
-[resource]
-cull_mode = 2
-albedo_color = Color(0.9578113, 0.7958588, 0.6619265, 1)
-albedo_texture = ExtResource("1_o0jtr")

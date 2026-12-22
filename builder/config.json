@@ -1,0 +1,8 @@
+{
+  "pieces": {
+    "wall":   { "enabled": true, "limit": 999 },
+    "door":   { "enabled": true, "limit": 999 },
+    "half":   { "enabled": true, "limit": 999 },
+    "window": { "enabled": true, "limit": 999 }
+  }
+}
