@@ -1,105 +1,81 @@
 [gd_resource type="Theme" format=3 uid="uid://bgtwje8vhjyuo"]
 
-[ext_resource type="FontFile" path="res://fonts/Orbitron.ttf" id="1_orbitron"]
+[ext_resource type="FontFile" uid="uid://bugue0pddxjae" path="res://fonts/DigitalGalaxy-Regular.ttf" id="font_main"]
+[ext_resource type="Texture2D" uid="uid://cvv7xa7qc0xi0" path="res://ui/btn_disabled.png" id="tex_btn_disabled"]
+[ext_resource type="Texture2D" uid="uid://d1tnrt1c8s6m0" path="res://ui/btn_hover.png" id="tex_btn_hover"]
+[ext_resource type="Texture2D" uid="uid://b3mky4fu06jif" path="res://ui/btn_normal.png" id="tex_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://dowimvsbefvao" path="res://ui/btn_pressed.png" id="tex_btn_pressed"]
+[ext_resource type="Texture2D" uid="uid://tmimnew3vnkg" path="res://ui/field.png" id="tex_field"]
+[ext_resource type="Texture2D" uid="uid://ivdwfx5weqxf" path="res://ui/panel.png" id="tex_panel"]
 
-[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+[sub_resource type="StyleBoxTexture" id="btn_disabled"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.106, 0.11, 0.125, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.953, 0.914, 0.824, 0.08)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+texture = ExtResource("tex_btn_disabled")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="btn_normal"]
+[sub_resource type="StyleBoxTexture" id="btn_normal"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.149, 0.157, 0.18, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.953, 0.914, 0.824, 0.14)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+texture = ExtResource("tex_btn_normal")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="btn_hover"]
+[sub_resource type="StyleBoxTexture" id="btn_hover"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.2, 0.212, 0.243, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.953, 0.914, 0.824, 0.3)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+texture = ExtResource("tex_btn_hover")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+[sub_resource type="StyleBoxTexture" id="btn_pressed"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.941, 0.541, 0.18, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.953, 0.914, 0.824, 0.6)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+texture = ExtResource("tex_btn_pressed")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="edit_bg"]
+[sub_resource type="StyleBoxTexture" id="edit_bg"]
 content_margin_left = 10.0
 content_margin_top = 6.0
 content_margin_right = 10.0
 content_margin_bottom = 6.0
-bg_color = Color(0.063, 0.067, 0.078, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.953, 0.914, 0.824, 0.14)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+texture = ExtResource("tex_field")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
-[sub_resource type="StyleBoxFlat" id="panel_bg"]
+[sub_resource type="StyleBoxTexture" id="panel_bg"]
 content_margin_left = 14.0
 content_margin_top = 12.0
 content_margin_right = 14.0
 content_margin_bottom = 12.0
-bg_color = Color(0.106, 0.11, 0.125, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.953, 0.914, 0.824, 0.85)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("tex_panel")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
 
 [resource]
-default_font = ExtResource("1_orbitron")
+default_font = ExtResource("font_main")
 default_font_size = 13
 Button/colors/font_color = Color(0.953, 0.914, 0.824, 1)
 Button/colors/font_disabled_color = Color(0.353, 0.369, 0.408, 1)

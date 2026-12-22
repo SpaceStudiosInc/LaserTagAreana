@@ -2,39 +2,51 @@
 
 ## Palette
 
-Role names match the 3D piece colors in Models.tres so the build panel swatches and the pieces read the same.
+Role names match the 3D piece materials, so the build panel swatches and the pieces read the same.
 
-| Role | Name | Hex | RGB | Use |
-|---|---|---|---|---|
-| Paper | Film Cream | #F3E9D2 | 243 233 210 | Text, panel borders |
-| Ink | Darkroom Ink | #1B1C20 | 27 28 32 | Panels |
-| Deep | Negative Black | #101114 | 16 17 20 | Text fields, deepest background |
-| Surface | Slate | #26282E | 38 40 46 | Buttons |
-| Surface hover | Slate Light | #33363E | 51 54 62 | Button hover |
-| Muted | Ash | #8A8F9A | 138 143 154 | Section labels, hints |
-| Accent | Tangerine Stripe | #F08A2E | 240 138 46 | Active state, brand name, caret |
-| Wall | Poppy Red | #CC3D38 | 204 61 56 | Wall piece, erase mode |
-| Half wall | Sunflower | #EBCC3D | 235 204 61 | Half wall piece |
-| Window | Sky Stripe | #40BCEB | 64 188 235 | Window piece |
-| Door | Walnut | #8C5929 | 140 89 41 | Door frame piece |
+| Role | Name | Hex | Material file |
+|---|---|---|---|
+| Paper | Film Cream | #F3E9D2 | (UI text, borders) |
+| Ink | Darkroom Ink | #1B1C20 | (panels) |
+| Deep | Negative Black | #101114 | (text fields) |
+| Surface | Slate | #26282E | (buttons) |
+| Surface hover | Slate Light | #33363E | (button hover) |
+| Muted | Ash | #8A8F9A | (labels, hints) |
+| Accent | Tangerine Stripe | #F08A2E | (active state, brand, caret) |
+| Wall | Poppy Red | #CC3D38 | materials/wall.tres |
+| Half wall | Sunflower | #EBCC3D | materials/half_wall.tres |
+| Window | Sky Stripe | #40BCEB | materials/window.tres |
+| Door | Walnut | #8C5929 | materials/door.tres |
 
-These are estimates built from the Polaroid spectrum stripe. The palette was not sampled from an official Polaroid asset, so Polaroid's own codes may differ slightly. To pull exact values, sample a Polaroid logo or photo with an image color picker and replace the hex values above.
+These are estimates built from the Polaroid spectrum stripe, not sampled from an official Polaroid asset. To get exact values, sample a Polaroid logo or photo with an image color picker and update the hex values here and in the material files.
 
-Polaroid is a trademark of its owner. This palette is for the project's own look, not an official Polaroid asset.
+Polaroid is a trademark of its owner. This palette is for the project's own look.
 
 ## Typography
 
-| Role | Font | License | Where |
-|---|---|---|---|
-| Interface and body | Orbitron (Regular) | SIL Open Font License | Default theme font (theme.tres) |
-| Brand mark and labels | Silkscreen (Regular) | SIL Open Font License | Brand name, section labels, menu title |
+| Role | Font | File |
+|---|---|---|
+| Interface, labels, brand | Digital Galaxy (Regular) | fonts/DigitalGalaxy-Regular.ttf |
 
-Both are square, geometric, retro-futurist faces. Silkscreen is a pixel face, so use it only for short caps labels. Orbitron handles any longer text.
+Check the font's license file before publishing. No license was included with the upload.
 
-Sizes: body 13, section labels 12, menu title and brand 20. Labels are in all caps.
+## Materials
+
+All 3D materials are in `materials/` as editable .tres files. Change a color there and every piece or object using it updates.
+
+- wall, half_wall, window, door: build pieces (also used by Models.tres)
+- floor, grid_overlay: ground and grid tiles
+- hover_cell, ghost, erase_ghost: placement and erase preview
+
+## UI panels
+
+Panels and buttons use square textures in `ui/` with one chamfered corner (top right). To change the shape, edit the textures or regenerate them. Each texture uses a 14px 9-slice margin, so the corner stays sharp at any size.
 
 ## Files
 
-- theme.tres: palette and font applied to every control
-- fonts/: font files and their license texts
-- Scene/Build Area.tscn: per-node overrides for brand, labels and swatches
+- theme.tres: palette, font, and chamfered panel/button styles
+- materials/: 3D materials
+- ui/: panel and button textures
+- fonts/: font file
+- Scene/Build Area.tscn: layout and per-node overrides
+- Script/grid_builder.gd: open/close and intro animations

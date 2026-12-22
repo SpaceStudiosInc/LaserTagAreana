@@ -1,1 +1,4 @@
 res://theme.tres
+res://Models.tres
+res://Script/grid_builder.gd
+res://Scene/Build Area.tscn

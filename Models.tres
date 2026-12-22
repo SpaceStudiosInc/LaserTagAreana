@@ -1,14 +1,15 @@
 [gd_resource type="MeshLibrary" format=4 uid="uid://b0wbglc14llqx"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vghg4"]
-cull_mode = 2
-albedo_color = Color(0.8, 0.24, 0.22, 1)
+[ext_resource type="Material" path="res://materials/door.tres" id="mat_door"]
+[ext_resource type="Material" path="res://materials/half_wall.tres" id="mat_half_wall"]
+[ext_resource type="Material" path="res://materials/wall.tres" id="mat_wall"]
+[ext_resource type="Material" path="res://materials/window.tres" id="mat_window"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nhxul"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_vghg4"),
+"material": ExtResource("mat_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -19,22 +20,18 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(1.5, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_vghg4"),
+"material": ExtResource("mat_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
 "vertex_data": PackedByteArray("AADAPwAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAADAPwAAAAAAAAAAAAAAQAAAAAAAAABAAADAPwAAAAAAAABAAADAPwAAAEAAAAAAAADAPwAAAEAAAABAAAAAQAAAAEAAAABAAADAPwAAAEAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAADAPwAAAAAAAAAAAADAPwAAAEAAAAAAAAAAQAAAAEAAAAAAAADAPwAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAAAAAAAAAADAPwAAAAAAAABAAAAAQAAAAAAAAABAAAAAQAAAAEAAAABAAADAPwAAAAAAAABAAAAAQAAAAEAAAABAAADAPwAAAEAAAABAAADAPwAAAAAAAAAAAADAPwAAAAAAAABAAADAPwAAAEAAAABAAADAPwAAAAAAAAAAAADAPwAAAEAAAABAAADAPwAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAAAAAABA/38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCAAAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2lsp"]
-cull_mode = 2
-albedo_color = Color(0.92, 0.8, 0.24, 1)
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_56ss6"]
 _surfaces = [{
 "aabb": AABB(0, 0, 1.5, 2, 1, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_o2lsp"),
+"material": ExtResource("mat_half_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -45,22 +42,18 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 0.5, 1, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_o2lsp"),
+"material": ExtResource("mat_half_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
 "vertex_data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAPwAAAAAAAABAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAABAAAAAPwAAgD8AAABAAAAAAAAAgD8AAAAAAAAAPwAAgD8AAABAAAAAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAPwAAgD8AAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAABAAAAAPwAAAAAAAABAAAAAPwAAgD8AAABAAAAAAAAAAAAAAABAAAAAPwAAgD8AAABAAAAAAAAAgD8AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAgD8AAABAAAAAAAAAAAAAAAAAAAAAAAAAgD8AAABAAAAAAAAAgD8AAAAAAAAAPwAAAAAAAAAAAAAAPwAAgD8AAAAAAAAAPwAAgD8AAABAAAAAPwAAAAAAAAAAAAAAPwAAgD8AAABAAAAAPwAAAAAAAABA/38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCAAAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i37y2"]
-cull_mode = 2
-albedo_color = Color(0.25, 0.74, 0.92, 1)
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_h1krv"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_i37y2"),
+"material": ExtResource("mat_window"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -71,7 +64,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(1.5, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_i37y2"),
+"material": ExtResource("mat_window"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -82,7 +75,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 1.5, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_i37y2"),
+"material": ExtResource("mat_window"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -93,7 +86,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_i37y2"),
+"material": ExtResource("mat_window"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 144,
@@ -104,7 +97,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 1.5, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_vghg4"),
+"material": ExtResource("mat_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -115,22 +108,18 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_vghg4"),
+"material": ExtResource("mat_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
 "vertex_data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAPwAAAAAAAABAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAEAAAABAAAAAPwAAAEAAAABAAAAAAAAAAEAAAAAAAAAAPwAAAEAAAABAAAAAPwAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAPwAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAEAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAABAAAAAPwAAAAAAAABAAAAAPwAAAEAAAABAAAAAAAAAAAAAAABAAAAAPwAAAEAAAABAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAAAAAAAAPwAAAAAAAAAAAAAAPwAAAEAAAAAAAAAAPwAAAEAAAABAAAAAPwAAAAAAAAAAAAAAPwAAAEAAAABAAAAAPwAAAAAAAABA/38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCAAAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ms8bk"]
-cull_mode = 2
-albedo_color = Color(0.55, 0.35, 0.16, 1)
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_n4jf8"]
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_ms8bk"),
+"material": ExtResource("mat_door"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 108,
@@ -141,7 +130,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(1.5, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_ms8bk"),
+"material": ExtResource("mat_door"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 108,
@@ -152,7 +141,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 1.5, 2, 2, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_ms8bk"),
+"material": ExtResource("mat_door"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 108,
@@ -163,7 +152,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 0.5, 2, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_ms8bk"),
+"material": ExtResource("mat_door"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 108,
@@ -174,7 +163,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(0, 0, 0, 2, 1, 0.5),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_o2lsp"),
+"material": ExtResource("mat_half_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,
@@ -185,7 +174,7 @@ _surfaces = [{
 _surfaces = [{
 "aabb": AABB(1.5, 0, 0, 0.5, 1, 2),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_o2lsp"),
+"material": ExtResource("mat_half_wall"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 36,

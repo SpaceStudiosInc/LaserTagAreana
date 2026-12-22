@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://s1k7woqsbkds"
-path="res://.godot/imported/Silkscreen-Regular.ttf-e7c9095ae8ad479e83bb3f0632782855.fontdata"
+uid="uid://bugue0pddxjae"
+path="res://.godot/imported/DigitalGalaxy-Regular.ttf-712f24628de11404a92dfb4f80aa3f17.fontdata"
 
 [deps]
 
-source_file="res://fonts/Silkscreen-Regular.ttf"
-dest_files=["res://.godot/imported/Silkscreen-Regular.ttf-e7c9095ae8ad479e83bb3f0632782855.fontdata"]
+source_file="res://fonts/DigitalGalaxy-Regular.ttf"
+dest_files=["res://.godot/imported/DigitalGalaxy-Regular.ttf-712f24628de11404a92dfb4f80aa3f17.fontdata"]
 
 [params]
 

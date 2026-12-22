@@ -42,6 +42,8 @@ const HOVER_Y := 0.02
 @onready var new_button: Button = %NewBtn
 @onready var quit_button: Button = %QuitBtn
 @onready var status: Label = %StatusLabel
+@onready var top_bar: Control = %TopBar
+@onready var left_panel: Control = %LeftPanel
 
 # ── State ──
 var yaw := 0.0
@@ -57,6 +59,7 @@ var painting := false
 var stroke := {}
 var undo_stack: Array = []
 var redo_stack: Array = []
+var menu_tween: Tween
 
 
 func _ready() -> void:
@@ -81,6 +84,24 @@ func _ready() -> void:
 	_set_tool(TOOL_PLACE)
 	_set_menu(false)
 	_set_status("Ready")
+	_intro()
+
+
+# ── Intro ──
+func _intro() -> void:
+	await get_tree().process_frame
+	menu_panel.pivot_offset = menu_panel.size * 0.5
+	var top_home := top_bar.position
+	var left_home := left_panel.position
+	top_bar.position = top_home + Vector2(0, -40)
+	top_bar.modulate.a = 0.0
+	left_panel.position = left_home + Vector2(-60, 0)
+	left_panel.modulate.a = 0.0
+	var t := create_tween().set_parallel(true).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.tween_property(top_bar, "position", top_home, 0.45)
+	t.tween_property(top_bar, "modulate:a", 1.0, 0.45)
+	t.tween_property(left_panel, "position", left_home, 0.45).set_delay(0.12)
+	t.tween_property(left_panel, "modulate:a", 1.0, 0.45).set_delay(0.12)
 
 
 func _process(delta: float) -> void:
@@ -172,11 +193,24 @@ func _set_looking(on: bool) -> void:
 
 func _set_menu(on: bool) -> void:
 	menu_open = on
-	menu_panel.visible = on
 	if on:
 		_set_looking(false)
 		_refresh_load_list()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if menu_tween:
+		menu_tween.kill()
+	if on:
+		menu_panel.visible = true
+		menu_panel.modulate.a = 0.0
+		menu_panel.scale = Vector2.ONE * 0.92
+		menu_tween = create_tween().set_parallel(true).set_ease(Tween.EASE_OUT)
+		menu_tween.tween_property(menu_panel, "modulate:a", 1.0, 0.18)
+		menu_tween.tween_property(menu_panel, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK)
+	elif menu_panel.visible:
+		menu_tween = create_tween().set_parallel(true).set_ease(Tween.EASE_IN)
+		menu_tween.tween_property(menu_panel, "modulate:a", 0.0, 0.14)
+		menu_tween.tween_property(menu_panel, "scale", Vector2.ONE * 0.92, 0.14)
+		menu_tween.chain().tween_callback(menu_panel.hide)
 
 
 func _set_tool(t: int) -> void:
