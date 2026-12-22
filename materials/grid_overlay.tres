@@ -1,8 +1,9 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://pywbj0vesent"]
 
-[ext_resource type="Texture2D" path="res://Grid.png" id="tex_grid"]
+[ext_resource type="Texture2D" uid="uid://c0js6ypm0jiwn" path="res://ui/Grid.png" id="tex_grid"]
+
 [resource]
 transparency = 1
 shading_mode = 0
 albedo_texture = ExtResource("tex_grid")
-uv1_scale = Vector3(3.3333, 3.3333, 1)
+uv1_scale = Vector3(16.6667, 16.6667, 1)

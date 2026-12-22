@@ -3,22 +3,21 @@
 [ext_resource type="MeshLibrary" uid="uid://b0wbglc14llqx" path="res://Models.tres" id="3_models"]
 [ext_resource type="Script" uid="uid://ejpdf1m751l4" path="res://Script/grid_builder.gd" id="4_builder"]
 [ext_resource type="Theme" uid="uid://bgtwje8vhjyuo" path="res://theme.tres" id="5_theme"]
+[ext_resource type="Texture2D" uid="uid://c7nx7rhkox4u0" path="res://ui/icons/brush.png" id="10_0d3ty"]
+[ext_resource type="Texture2D" uid="uid://uu25nb7dngg3" path="res://ui/icons/eraser.png" id="11_0d3ty"]
 [ext_resource type="FontFile" uid="uid://bugue0pddxjae" path="res://fonts/DigitalGalaxy-Regular.ttf" id="font_main"]
 [ext_resource type="Material" path="res://materials/erase_ghost.tres" id="mat_erase"]
-[ext_resource type="Material" path="res://materials/floor.tres" id="mat_floor"]
+[ext_resource type="Material" uid="uid://chqo7lykhpkwc" path="res://materials/floor.tres" id="mat_floor"]
 [ext_resource type="Material" path="res://materials/ghost.tres" id="mat_ghost"]
-[ext_resource type="Material" path="res://materials/grid_overlay.tres" id="mat_grid"]
 [ext_resource type="Material" path="res://materials/hover_cell.tres" id="mat_hover"]
 [ext_resource type="Texture2D" uid="uid://cl47e4twgggob" path="res://ui/bar.png" id="tex_bar"]
-[ext_resource type="Texture2D" uid="uid://c862lc6pyf0li" path="res://ui/icons/brush.png" id="tex_brush"]
-[ext_resource type="Texture2D" uid="uid://bfppcef1k6hhx" path="res://ui/icons/door.png" id="tex_door"]
-[ext_resource type="Texture2D" uid="uid://bddby3wwhg1p4" path="res://ui/icons/eraser.png" id="tex_eraser"]
-[ext_resource type="Texture2D" uid="uid://il6mxdvad2s" path="res://ui/icons/half.png" id="tex_half"]
-[ext_resource type="Texture2D" uid="uid://ok1rr3yt6sb4" path="res://ui/icons/menu.png" id="tex_menu"]
-[ext_resource type="Texture2D" uid="uid://bx6e7qh0njqdp" path="res://ui/icons/redo.png" id="tex_redo"]
-[ext_resource type="Texture2D" uid="uid://41nj3mo5iqb5" path="res://ui/icons/undo.png" id="tex_undo"]
-[ext_resource type="Texture2D" uid="uid://b0rfby43o2y15" path="res://ui/icons/wall.png" id="tex_wall"]
-[ext_resource type="Texture2D" uid="uid://c4qh82ffrcmsy" path="res://ui/icons/window.png" id="tex_window"]
+[ext_resource type="Texture2D" uid="uid://cy2w0ydwb0ui3" path="res://ui/icons/door.png" id="tex_door"]
+[ext_resource type="Texture2D" uid="uid://ctpysum1oadx8" path="res://ui/icons/half.png" id="tex_half"]
+[ext_resource type="Texture2D" uid="uid://c45lac0o5gy5q" path="res://ui/icons/menu.png" id="tex_menu"]
+[ext_resource type="Texture2D" uid="uid://dluesslysqko0" path="res://ui/icons/redo.png" id="tex_redo"]
+[ext_resource type="Texture2D" uid="uid://bkp37j8yspqq2" path="res://ui/icons/undo.png" id="tex_undo"]
+[ext_resource type="Texture2D" uid="uid://b04xvpq41nc6" path="res://ui/icons/wall.png" id="tex_wall"]
+[ext_resource type="Texture2D" uid="uid://cnwcrbuqo3jix" path="res://ui/icons/window.png" id="tex_window"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_dark"]
 sky_top_color = Color(0.01, 0.01, 0.02, 1)
@@ -41,11 +40,7 @@ fog_density = 0.012
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 material = ExtResource("mat_floor")
-size = Vector2(80, 80)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
-material = ExtResource("mat_grid")
-size = Vector2(80, 80)
+size = Vector2(76, 76)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_hover"]
 material = ExtResource("mat_hover")
@@ -80,12 +75,7 @@ shadow_enabled = true
 omni_range = 45.0
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=2147324220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023851395, -0.047662504, 0.068573)
 mesh = SubResource("PlaneMesh_floor")
-
-[node name="GridOverlay" type="MeshInstance3D" parent="." unique_id=2147324221]
-visible = false
-mesh = SubResource("PlaneMesh_grid")
 
 [node name="HoverCell" type="MeshInstance3D" parent="." unique_id=2147324222]
 unique_name_in_owner = true
@@ -158,7 +148,7 @@ layout_mode = 2
 tooltip_text = "Place"
 focus_mode = 0
 toggle_mode = true
-icon = ExtResource("tex_brush")
+icon = ExtResource("10_0d3ty")
 icon_alignment = 1
 expand_icon = true
 
@@ -169,7 +159,7 @@ layout_mode = 2
 tooltip_text = "Erase"
 focus_mode = 0
 toggle_mode = true
-icon = ExtResource("tex_eraser")
+icon = ExtResource("11_0d3ty")
 icon_alignment = 1
 expand_icon = true
 
@@ -326,6 +316,22 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Q / E turn    W S A D move    Z / C up and down    Tab look    Esc menu
 R side    1-4 pieces    Ctrl+Z undo    Ctrl+Shift+Z redo    Ctrl+S save"
 
+[node name="CellLabel" type="Label" parent="UI/Root" unique_id=2000001002]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -44.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+
 [node name="MenuPanel" type="PanelContainer" parent="UI/Root" unique_id=1373865230]
 unique_name_in_owner = true
 visible = false
@@ -396,6 +402,13 @@ custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 focus_mode = 0
 text = "Load selected"
+
+[node name="FolderBtn" type="Button" parent="UI/Root/MenuPanel/MenuBox" unique_id=2000001001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+focus_mode = 0
+text = "Open maps folder"
 
 [node name="Sep3" type="HSeparator" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865240]
 layout_mode = 2

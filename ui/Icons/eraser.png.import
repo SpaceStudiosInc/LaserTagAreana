@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bddby3wwhg1p4"
-path="res://.godot/imported/eraser.png-a7002ed2d2e86313037bc1123ec31c24.ctex"
+uid="uid://uu25nb7dngg3"
+path="res://.godot/imported/eraser.png-869050b0348ddeb49cbafe6f356197d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/Icons/eraser.png"
-dest_files=["res://.godot/imported/eraser.png-a7002ed2d2e86313037bc1123ec31c24.ctex"]
+source_file="res://ui/icons/eraser.png"
+dest_files=["res://.godot/imported/eraser.png-869050b0348ddeb49cbafe6f356197d6.ctex"]
 
 [params]
 

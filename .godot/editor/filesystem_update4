@@ -1,4 +1,10 @@
-res://theme.tres
-res://Models.tres
+res://materials/floor.tres
+res://materials/grid_overlay.tres
 res://Script/grid_builder.gd
 res://Scene/Build Area.tscn
+res://Models.tres
+res://theme.tres
+res://materials/half_wall.tres
+res://materials/door.tres
+res://materials/wall.tres
+res://materials/window.tres

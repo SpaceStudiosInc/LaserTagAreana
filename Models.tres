@@ -1,9 +1,9 @@
 [gd_resource type="MeshLibrary" format=4 uid="uid://b0wbglc14llqx"]
 
-[ext_resource type="Material" path="res://materials/door.tres" id="mat_door"]
-[ext_resource type="Material" path="res://materials/half_wall.tres" id="mat_half_wall"]
-[ext_resource type="Material" path="res://materials/wall.tres" id="mat_wall"]
-[ext_resource type="Material" path="res://materials/window.tres" id="mat_window"]
+[ext_resource type="Material" uid="uid://db3h6kricltl4" path="res://materials/door.tres" id="mat_door"]
+[ext_resource type="Material" uid="uid://wtqanfmahavc" path="res://materials/half_wall.tres" id="mat_half_wall"]
+[ext_resource type="Material" uid="uid://ciowal65hyjk2" path="res://materials/wall.tres" id="mat_wall"]
+[ext_resource type="Material" uid="uid://hkcpxnb4t7c" path="res://materials/window.tres" id="mat_window"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nhxul"]
 _surfaces = [{

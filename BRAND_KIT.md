@@ -56,3 +56,15 @@ Panels and buttons use square textures in `ui/` with one chamfered corner (top r
 Dark gray panels (#2B2B2B), white text, white outlines. The palette above is kept for later.
 
 Icons: white versions are in `ui/icons/` (generated from the originals in `ui/Icons/`, which are unchanged).
+
+## Play area
+
+The floor and grid are 400 x 400 units, and the camera can fly across them (limit 190). Blocks can be placed anywhere the cursor hits the floor. To change the size, edit both PlaneMesh sizes in Scene/Build Area.tscn, the uv1_scale in materials/floor.tres and materials/grid_overlay.tres (keep the tile size), and BOUNDS_XZ in Script/grid_builder.gd.
+
+## UI colors
+
+Panels are near-black (#0C0C0C). Buttons are #1C1C1C, with #2C2C2C on hover. Outlines and text are white.
+
+## Grid alignment
+
+GridMap cells are 2 x 2 units. Grid.png draws a line every half tile, so one tile must be 4 units. The floor is a 76 x 76 plane with uv1_scale 19 (76 / 4). Keep the plane size a multiple of 4 and set uv1_scale to size / 4, or the models will drift off the grid lines.

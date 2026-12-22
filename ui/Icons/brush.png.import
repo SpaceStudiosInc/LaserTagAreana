@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c862lc6pyf0li"
-path="res://.godot/imported/brush.png-cfc06fbb4d26c02aefa94ab7e31b6287.ctex"
+uid="uid://c7nx7rhkox4u0"
+path="res://.godot/imported/brush.png-356d6c27e5f9427c3e225633c7976441.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/Icons/brush.png"
-dest_files=["res://.godot/imported/brush.png-cfc06fbb4d26c02aefa94ab7e31b6287.ctex"]
+source_file="res://ui/icons/brush.png"
+dest_files=["res://.godot/imported/brush.png-356d6c27e5f9427c3e225633c7976441.ctex"]
 
 [params]
 

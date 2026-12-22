@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://il6mxdvad2s"
-path="res://.godot/imported/half.png-f255c3d45b8a74a1c7e1665800690a4c.ctex"
+uid="uid://ctpysum1oadx8"
+path="res://.godot/imported/half.png-9410017e6c58ff66189522671755abea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/Icons/half.png"
-dest_files=["res://.godot/imported/half.png-f255c3d45b8a74a1c7e1665800690a4c.ctex"]
+source_file="res://ui/icons/half.png"
+dest_files=["res://.godot/imported/half.png-9410017e6c58ff66189522671755abea.ctex"]
 
 [params]
 

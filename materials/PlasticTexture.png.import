@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0js6ypm0jiwn"
-path.s3tc="res://.godot/imported/Grid.png-2111b632e1715715316a25911ba3fa72.s3tc.ctex"
+uid="uid://dj2qbjbbogwlg"
+path.s3tc="res://.godot/imported/PlasticTexture.png-7b3358aed7f7a596e87e541c4acaf312.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Grid.png"
-dest_files=["res://.godot/imported/Grid.png-2111b632e1715715316a25911ba3fa72.s3tc.ctex"]
+source_file="res://materials/PlasticTexture.png"
+dest_files=["res://.godot/imported/PlasticTexture.png-7b3358aed7f7a596e87e541c4acaf312.s3tc.ctex"]
 
 [params]
 

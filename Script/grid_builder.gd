@@ -3,6 +3,10 @@ extends GridMap
 # ── Config ──
 const MAPS_DIR := "user://maps"
 const DEFAULT_NAME := "my_map"
+const LETTERS := ["W", "D", "S", "H"]
+const EMPTY_CODE := "O"
+const FORMAT_TAG := "LTA1"
+const BAD_CODE := -2
 const LIMIT := 999
 const PIECE_NAMES := ["Wall", "Door Frame", "Half Wall", "Window"]
 const SIDE_NAMES := ["Front", "Right", "Back", "Left"]
@@ -14,7 +18,7 @@ const MIN_PITCH := deg_to_rad(-89.0)
 const MAX_PITCH := deg_to_rad(89.0)
 const SPEED_MIN := 2.0
 const SPEED_MAX := 40.0
-const BOUNDS_XZ := 38.0
+const BOUNDS_XZ := 190.0
 const BOUNDS_Y := Vector2(0.5, 60.0)
 const HISTORY_MAX := 200
 const START_POS := Vector3(-4, 9, 14)
@@ -46,6 +50,8 @@ const HOVER_Y := 0.02
 @onready var left_panel: Control = %LeftPanel
 @onready var tooltip: PanelContainer = %ToolTip
 @onready var tip_text: Label = %TipText
+@onready var cell_label: Label = %CellLabel
+@onready var folder_button: Button = %FolderBtn
 
 # ── State ──
 var yaw := 0.0
@@ -81,6 +87,7 @@ func _ready() -> void:
 	save_button.pressed.connect(_on_save)
 	load_button.pressed.connect(_on_load)
 	new_button.pressed.connect(_on_new)
+	folder_button.pressed.connect(_on_open_folder)
 	quit_button.pressed.connect(get_tree().quit)
 	_recount()
 	_select(0)
@@ -290,10 +297,13 @@ func _update_hover() -> void:
 	place_ghost.visible = false
 	erase_ghost.visible = false
 	if looking or menu_open:
+		cell_label.text = ""
 		return
 	var cell = _cell_under(get_viewport().get_mouse_position())
 	if cell == null:
+		cell_label.text = ""
 		return
+	cell_label.text = "Tile %d, %d   %s" % [cell.x, cell.z, _code(get_cell_item(cell))]
 	var c := map_to_local(cell)
 	hover.visible = true
 	hover.position = Vector3(c.x, HOVER_Y, c.z)
@@ -411,8 +421,33 @@ func _clean_name(s: String) -> String:
 	return re.sub(s.strip_edges(), "", true).strip_edges()
 
 
-func _map_path(map_name: String) -> String:
-	return MAPS_DIR + "/" + map_name + ".json"
+# ── Tile codes ──
+func _code(item: int) -> String:
+	if item == INVALID_CELL_ITEM:
+		return EMPTY_CODE
+	return "%s%d" % [LETTERS[item / 4], item % 4]
+
+
+func _parse_code(tok: String) -> int:
+	var t := tok.to_upper()
+	if t == EMPTY_CODE:
+		return INVALID_CELL_ITEM
+	var idx := LETTERS.find(t.substr(0, 1))
+	if idx < 0 or t.length() > 2:
+		return BAD_CODE
+	var side := 0
+	if t.length() == 2:
+		if not t.substr(1, 1).is_valid_int():
+			return BAD_CODE
+		side = t.substr(1, 1).to_int()
+		if side > 3:
+			return BAD_CODE
+	return idx * 4 + side
+
+
+# ── Save and load ──
+func _map_path(file_name: String) -> String:
+	return MAPS_DIR + "/" + file_name
 
 
 func _on_save() -> void:
@@ -420,45 +455,136 @@ func _on_save() -> void:
 	if map_name == "":
 		map_name = DEFAULT_NAME
 	name_edit.text = map_name
-	var data := []
-	for c in get_used_cells():
-		data.append([c.x, c.y, c.z, get_cell_item(c)])
 	DirAccess.make_dir_recursive_absolute(MAPS_DIR)
-	var f := FileAccess.open(_map_path(map_name), FileAccess.WRITE)
+	var f := FileAccess.open(_map_path(map_name + ".txt"), FileAccess.WRITE)
 	if f == null:
 		_set_status("Could not save " + map_name)
 		return
-	f.store_string(JSON.stringify(data))
+	f.store_string(_to_text())
 	_refresh_load_list()
-	_set_status("Saved '%s' (%d pieces)" % [map_name, data.size()])
+	_set_status("Saved '%s' (%d tiles)" % [map_name, get_used_cells().size()])
+
+
+func _to_text() -> String:
+	var ground: Array[Vector3i] = []
+	for c in get_used_cells():
+		if c.y == 0:
+			ground.append(c)
+	var lines := PackedStringArray([
+		"# Laser Tag map. W Wall, D Door, S Short wall, H Hole/window, O blank.",
+		"# The digit after a letter is the side: 0 Front, 1 Right, 2 Back, 3 Left.",
+		FORMAT_TAG])
+	if ground.is_empty():
+		lines.append("origin 0 0")
+		lines.append("size 0 0")
+		return "\n".join(lines) + "\n"
+	var min_x: int = ground[0].x
+	var max_x: int = ground[0].x
+	var min_z: int = ground[0].z
+	var max_z: int = ground[0].z
+	for c in ground:
+		min_x = mini(min_x, c.x)
+		max_x = maxi(max_x, c.x)
+		min_z = mini(min_z, c.z)
+		max_z = maxi(max_z, c.z)
+	var w := max_x - min_x + 1
+	var h := max_z - min_z + 1
+	var grid: Array = []
+	grid.resize(w * h)
+	grid.fill(EMPTY_CODE)
+	for c in ground:
+		grid[(c.z - min_z) * w + (c.x - min_x)] = _code(get_cell_item(c))
+	lines.append("origin %d %d" % [min_x, min_z])
+	lines.append("size %d %d" % [w, h])
+	for r in h:
+		var row := PackedStringArray()
+		for col in w:
+			row.append(grid[r * w + col])
+		lines.append(" ".join(row))
+	return "\n".join(lines) + "\n"
+
+
+func _from_text(text: String) -> Variant:
+	var origin := Vector2i.ZERO
+	var size := Vector2i.ZERO
+	var header := false
+	var rows := 0
+	var cells := []
+	for raw in text.split("\n"):
+		var line := raw.strip_edges()
+		if line == "" or line.begins_with("#"):
+			continue
+		if not header:
+			if line != FORMAT_TAG:
+				return null
+			header = true
+		elif line.begins_with("origin "):
+			var p := line.split(" ", false)
+			if p.size() < 3:
+				return null
+			origin = Vector2i(int(p[1]), int(p[2]))
+		elif line.begins_with("size "):
+			var p := line.split(" ", false)
+			if p.size() < 3:
+				return null
+			size = Vector2i(int(p[1]), int(p[2]))
+		else:
+			var tokens := line.split(" ", false)
+			if tokens.size() != size.x or rows >= size.y:
+				return null
+			for col in tokens.size():
+				var item := _parse_code(tokens[col])
+				if item == BAD_CODE:
+					return null
+				if item != INVALID_CELL_ITEM:
+					cells.append([Vector3i(origin.x + col, 0, origin.y + rows), item])
+			rows += 1
+	if rows != size.y:
+		return null
+	return cells
+
+
+func _cells_from_json(text: String) -> Variant:
+	var data = JSON.parse_string(text)
+	if not data is Array:
+		return null
+	var cells := []
+	for d in data:
+		cells.append([Vector3i(int(d[0]), int(d[1]), int(d[2])), int(d[3])])
+	return cells
 
 
 func _on_load() -> void:
 	if load_option.item_count == 0:
 		_set_status("No saved maps yet")
 		return
-	var map_name := load_option.get_item_text(maxi(load_option.selected, 0))
-	_load_file(map_name)
+	_load_file(load_option.get_item_text(maxi(load_option.selected, 0)))
 
 
-func _load_file(map_name: String) -> void:
-	var path := _map_path(map_name)
+func _load_file(file_name: String) -> void:
+	var path := _map_path(file_name)
 	if not FileAccess.file_exists(path):
-		_set_status("Map not found: " + map_name)
+		_set_status("Map not found: " + file_name)
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Array:
-		_set_status("Map file is damaged: " + map_name)
+	var text := FileAccess.get_file_as_string(path)
+	var cells = _cells_from_json(text) if file_name.ends_with(".json") else _from_text(text)
+	if cells == null:
+		_set_status("Map file is damaged: " + file_name)
 		return
 	undo_stack.clear()
 	redo_stack.clear()
 	clear()
-	for d in data:
-		set_cell_item(Vector3i(int(d[0]), int(d[1]), int(d[2])), int(d[3]))
+	for pair in cells:
+		set_cell_item(pair[0], pair[1])
 	_recount()
-	name_edit.text = map_name
-	_set_status("Loaded '%s'" % map_name)
+	name_edit.text = file_name.get_basename()
+	_set_status("Loaded '%s' (%d tiles)" % [file_name, cells.size()])
 	_set_menu(false)
+
+
+func _on_open_folder() -> void:
+	DirAccess.make_dir_recursive_absolute(MAPS_DIR)
+	OS.shell_open(ProjectSettings.globalize_path(MAPS_DIR))
 
 
 func _on_new() -> void:
@@ -472,7 +598,7 @@ func _refresh_load_list() -> void:
 	if not DirAccess.dir_exists_absolute(MAPS_DIR):
 		return
 	for f in DirAccess.get_files_at(MAPS_DIR):
-		if f.ends_with(".json"):
-			load_option.add_item(f.trim_suffix(".json"))
+		if f.ends_with(".txt") or f.ends_with(".json"):
+			load_option.add_item(f)
 	if load_option.item_count > 0:
 		load_option.select(0)
