@@ -6,11 +6,47 @@ This is a static site for GitHub Pages. It has no server. The arena builder runs
 
 | Path | What it is |
 |---|---|
-| `index.html` | The website. Edit the `[placeholders]` here. |
+| `index.html` | Home page. |
+| `booking.html` | Booking page: session types, how to book, visit details. |
+| `map-builder.html` | Map builder page. Introduces the builder and embeds it. |
+| `community.html` | Community page: news, events, and player stories (placeholders for now). |
+| `assets/css/tokens.css` | Brand values: colours, type sizes, spacing, chamfers. Change brand values here only. |
+| `assets/css/base.css` | Layout and element styles for every page. Uses only the values in `tokens.css`. |
+| `assets/js/nav.js` | Mobile menu and the current-page marker. Shared by every page. |
+| `assets/js/map-builder.js` | Sends visitors home when Quit is pressed inside the embedded builder. Used by `map-builder.html` only. |
+| `tools/check-site.py` | Checks the pages for titles, CSP tags, inline code, and broken links. See "Checking the site". |
+| `brand/` | Brand kit (`brand-kit.md`), logos, `make-logo.py`, and a component preview (`preview.html`). |
+| `fonts/` | The Digital Galaxy font used across the site and the builder. |
 | `builder/` | The web build of the arena builder. Do not edit by hand. |
 | `builder/config.json` | Piece limits and on/off switches. This is the file you edit. |
 | `builder-src/` | The Godot project that makes the builder. |
-| `fonts/` | The Digital Galaxy font used across the site. |
+
+## Editing the pages
+
+Every page is a plain HTML file. Edit the text inside the tags, and leave the `<head>` and the header and footer markup alone unless you are changing the menu.
+
+- Text in `[square brackets]` is a placeholder. Replace it with the real name, price, address, hours, or contact.
+- `[Business Name]` and `[City]` appear on every page. Use Find in Files (or the GitHub search) to change them everywhere.
+- To add a page, copy `booking.html`, change the title, description, and main content, and add a link to it in the `<nav>` of every page.
+- The menu marks the current page automatically. Do not add `aria-current` by hand.
+
+The Booking page's "Email to book" link points to `mailto:bookings@example.com`. That address is a reserved example domain, so it is a placeholder. Replace it with the real booking address in `booking.html`.
+
+Community has placeholder sections for news, events, and player stories. Replace each placeholder with real content, and only publish player stories with the player's permission.
+
+## Checking the site
+
+Run `python3 tools/check-site.py` from the site root. It needs only Python 3. It checks that every page has a title, a description, and a Content-Security-Policy tag, that no page has inline scripts, styles, or event handlers, and that every local link and anchor resolves. It exits with an error if anything fails.
+
+## Security settings on each page
+
+Each page sets its own Content-Security-Policy in a `<meta>` tag in the `<head>`. Pages do not contain inline scripts or inline styles. If you add a script or stylesheet, put it in `assets/` and load it from there. Inline code will be blocked.
+
+The strict policy is on every page except `map-builder.html`. That page also allows its own `builder/` iframe (`frame-src 'self'`), and the head comment lists each directive. The builder runs in its own document, so it does not need the page's policy loosened.
+
+GitHub Pages cannot set HTTP headers, so `frame-ancestors` cannot be set here. The site cannot stop other sites from framing its pages.
+
+The iframe on `map-builder.html` uses a sandbox. Its flags are `allow-scripts`, `allow-same-origin`, `allow-downloads`, and `allow-forms`. The builder also has a Permissions Policy grant (`allow="focus-without-user-activation"`), which stops Chromium from logging a console error when the builder moves focus. Do not remove either without testing the builder's Save and Import.
 
 ## Changing piece limits
 

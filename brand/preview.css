@@ -174,7 +174,8 @@ section > p {
   color: var(--color-night);
 }
 
-.btn--primary::before {
+.btn--primary::before,
+.btn--primary:hover::before {
   background: var(--color-signal);
 }
 

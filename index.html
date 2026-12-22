@@ -3,136 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CSP: strict. Scripts, styles, images, and fonts come only from this site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>[Business Name] Laser Tag</title>
-  <meta name="description" content="Laser tag at [Business Name] in [City]. Book a session or build your own arena layout.">
-  <style>
-    @font-face {
-      font-family: "Digital Galaxy";
-      src: url("fonts/DigitalGalaxy-Regular.ttf") format("truetype");
-      font-display: swap;
-    }
-    :root {
-      --bg: #0c0c0c;
-      --panel: #1c1c1c;
-      --line: #ffffff;
-      --text: #ffffff;
-      --muted: #b5b5b5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Digital Galaxy", monospace;
-      line-height: 1.5;
-    }
-    a { color: var(--text); }
-    header, nav, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 12px; flex-wrap: wrap; gap: 12px; }
-    .brand { font-size: 20px; letter-spacing: 1px; text-decoration: none; }
-    nav a { margin-left: 18px; text-decoration: none; color: var(--muted); }
-    nav a:hover { color: var(--text); }
-    section { margin: 48px auto; }
-    h1 { font-size: 40px; margin: 0 0 12px; letter-spacing: 1px; }
-    h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: 1px; }
-    p { margin: 0 0 14px; color: var(--muted); }
-    .panel {
-      background: var(--panel);
-      border: 2px solid var(--line);
-      border-radius: 6px;
-      padding: 24px;
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-    }
-    .button {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 18px;
-      border: 1px solid var(--line);
-      text-decoration: none;
-      background: var(--text);
-      color: var(--bg);
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .price { font-size: 28px; color: var(--text); margin: 6px 0; }
-    iframe {
-      width: 100%;
-      height: 720px;
-      border: 2px solid var(--line);
-      background: var(--bg);
-      display: block;
-    }
-    footer { padding-top: 24px; padding-bottom: 40px; color: var(--muted); border-top: 1px solid #333; margin-top: 60px; }
-    @media (max-width: 640px) {
-      h1 { font-size: 30px; }
-      iframe { height: 600px; }
-    }
-  </style>
+  <meta name="description" content="Laser tag at [Business Name] in [City]. Session types, how to book, and an arena builder for designing your own layout.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="#top">[BUSINESS NAME]</a>
-    <nav>
-      <a href="#play">Play</a>
-      <a href="#build">Build an arena</a>
-      <a href="#visit">Visit</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">[Business Name] Laser Tag</a>
+    <span class="focus-frame nav-toggle-frame">
+      <button type="button" class="button nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </span>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="map-builder.html">Map builder</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main id="top">
-    <section>
+  <main id="main">
+    <section class="section">
       <h1>Laser tag in [City]</h1>
       <p>[One or two sentences about the arena: size, what makes it different, who it suits.]</p>
-      <a class="button" href="[booking link]">Book a session</a>
-    </section>
-
-    <section id="play">
-      <h2>Play</h2>
-      <div class="grid">
-        <div class="panel">
-          <h2>Open play</h2>
-          <p class="price">[Price] per player</p>
-          <p>[Session length]. [Who it is for.]</p>
-        </div>
-        <div class="panel">
-          <h2>Party</h2>
-          <p class="price">[Party price]</p>
-          <p>[Number of players included], [food or drinks if offered], [booking notice].</p>
-        </div>
-        <div class="panel">
-          <h2>Groups</h2>
-          <p class="price">[Group price]</p>
-          <p>[Details for school groups, teams, or corporate events.]</p>
-        </div>
+      <div class="actions">
+        <span class="focus-frame"><a class="button button--primary" href="booking.html">Book a session</a></span>
       </div>
     </section>
 
-    <section id="build">
-      <h2>Build an arena</h2>
-      <p>Lay out your own course with the builder below. Place walls, doors, short walls, and windows on the grid, then save the layout as a text file. Bring the file in and we can set it up for your session.</p>
-      <iframe src="builder/index.html" title="Arena builder" loading="lazy"></iframe>
-    </section>
-
-    <section id="visit">
-      <h2>Visit us</h2>
-      <div class="grid">
+    <section class="section" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore</h2>
+      <div class="panel-grid">
         <div class="panel">
-          <h2>Address</h2>
-          <p>[Street address]<br>[City, State ZIP]</p>
+          <div class="panel__body">
+            <h2>Booking</h2>
+            <p>Session types, prices, and how to book.</p>
+            <a href="booking.html">Booking details</a>
+          </div>
         </div>
         <div class="panel">
-          <h2>Hours</h2>
-          <p>[Days and hours]</p>
+          <div class="panel__body">
+            <h2>Map builder</h2>
+            <p>Lay out your own course on the grid and save it as a text file.</p>
+            <a href="map-builder.html">Open the map builder</a>
+          </div>
         </div>
         <div class="panel">
-          <h2>Contact</h2>
-          <p>[Phone]<br>[Email]</p>
+          <div class="panel__body">
+            <h2>Community</h2>
+            <p>News, events, and player stories.</p>
+            <a href="community.html">Community page</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>&copy; [Year] [Business Name]</p>
   </footer>
+
+  <script src="assets/js/nav.js" defer></script>
 </body>
 </html>

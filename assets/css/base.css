@@ -1,0 +1,287 @@
+/* Site layout and elements. Every colour, size, and spacing value comes from tokens.css. */
+@font-face {
+  font-family: "Digital Galaxy";
+  src: url("../../fonts/DigitalGalaxy-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-signal);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height);
+  color: var(--color-signal);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  margin: 0 0 var(--space-4);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  margin: 0 0 var(--space-3);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ash);
+}
+
+a {
+  color: var(--color-signal);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: var(--focus-width) solid var(--color-signal);
+  outline-offset: var(--focus-offset);
+}
+
+/* Focus ring for chamfered controls: sits on a wrapper with no clip-path. */
+.focus-frame {
+  display: inline-block;
+}
+
+.nav-toggle-frame {
+  display: none;
+}
+
+.focus-frame:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--color-signal);
+  outline-offset: var(--focus-offset);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-signal);
+  color: var(--color-night);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+
+.brand {
+  font-size: var(--font-size-brand);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-signal);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--color-ash);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--color-signal);
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.section {
+  margin: var(--space-7) 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Button: Signal outer layer clipped to the chamfer; inner layer inset by the outline. */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  min-height: var(--size-control-min);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: var(--color-signal);
+  color: var(--color-signal);
+  font: inherit;
+  font-size: var(--font-size-button);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing-body);
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button)) 0,
+    100% var(--chamfer-button),
+    100% 100%,
+    0 100%
+  );
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: var(--outline-control);
+  z-index: -1;
+  background: var(--color-slate);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-button-inner)) 0,
+    100% var(--chamfer-button-inner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.button:hover::before {
+  background: var(--color-slate-hover);
+}
+
+.button:active {
+  color: var(--color-night);
+}
+
+.button:active::before {
+  background: var(--color-signal);
+}
+
+.button--primary {
+  color: var(--color-night);
+}
+
+.button--primary::before,
+.button--primary:hover::before {
+  background: var(--color-signal);
+}
+
+.panel {
+  padding: var(--outline-panel);
+  background: var(--color-signal);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-panel)) 0,
+    100% var(--chamfer-panel),
+    100% 100%,
+    0 100%
+  );
+}
+
+.panel__body {
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--color-night);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer-panel-inner)) 0,
+    100% var(--chamfer-panel-inner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.price {
+  margin: 0 0 var(--space-2);
+  color: var(--color-signal);
+}
+
+.placeholder {
+  color: var(--color-ash);
+}
+
+.builder-frame {
+  display: block;
+  width: 100%;
+  height: 720px;
+  border: var(--outline-panel) solid var(--color-signal);
+  background: var(--color-night);
+}
+
+.site-footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--font-size-h1-mobile);
+  }
+
+  .site-header[data-nav="ready"] .nav-toggle-frame {
+    display: inline-block;
+  }
+
+  .site-header[data-nav="ready"] .site-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .site-header[data-nav="ready"][data-open="true"] .site-nav {
+    display: block;
+  }
+
+  .site-header[data-nav="ready"] .site-nav ul {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .builder-frame {
+    height: 600px;
+  }
+}

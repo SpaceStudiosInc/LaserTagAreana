@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    CSP for this page only. Other pages use the strict policy.
+    default-src 'self'       Same origin only, for anything not listed below.
+    script-src 'self'        The two external scripts in assets/js/. No inline script.
+    style-src 'self'         assets/css/ only. No inline style.
+    img-src 'self'           Same-origin images.
+    font-src 'self'          The Digital Galaxy font in fonts/.
+    connect-src 'self'       Same-origin requests only.
+    frame-src 'self'         The builder iframe at builder/index.html.
+    object-src 'none', base-uri 'none', form-action 'none' as on other pages.
+    The builder runs inside its own document, which has no policy of its own
+    and does not inherit this one, so it needs no 'wasm-unsafe-eval' or
+    'unsafe-eval' here. Verified in the browser; see the report.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Map builder | [Business Name] Laser Tag</title>
+  <meta name="description" content="Design your own laser tag arena layout in the browser, then save it as a text file.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">[Business Name] Laser Tag</a>
+    <span class="focus-frame nav-toggle-frame">
+      <button type="button" class="button nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </span>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="map-builder.html">Map builder</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Map builder</h1>
+    <p>Lay out your own course with the builder below. Place walls, doors, short walls, and windows on the grid, then save the layout as a text file. Bring the file in and we can set it up for your session.</p>
+    <p>The builder runs in your browser. Saving downloads a text file, and importing opens a file picker. Nothing is stored on this site.</p>
+
+    <section class="section" aria-label="Arena builder">
+      <iframe
+        id="arena-builder"
+        class="builder-frame"
+        src="builder/index.html"
+        title="Arena builder"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-downloads allow-forms"
+        allow="focus-without-user-activation"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; [Year] [Business Name]</p>
+  </footer>
+
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/map-builder.js" defer></script>
+</body>
+</html>
