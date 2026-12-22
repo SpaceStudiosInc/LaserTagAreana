@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c0js6ypm0jiwn" path="res://Grid.png" id="2_grid"]
 [ext_resource type="MeshLibrary" uid="uid://b0wbglc14llqx" path="res://Models.tres" id="3_models"]
 [ext_resource type="Script" uid="uid://ejpdf1m751l4" path="res://Script/grid_builder.gd" id="4_builder"]
+[ext_resource type="FontFile" path="res://fonts/Silkscreen-Regular.ttf" id="6_silk"]
 [ext_resource type="Theme" uid="uid://bgtwje8vhjyuo" path="res://theme.tres" id="5_theme"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_dark"]
@@ -68,7 +69,7 @@ content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.82, 0.24, 0.24, 1)
+bg_color = Color(0.8, 0.24, 0.22, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -149,7 +150,9 @@ theme_override_constants/separation = 8
 
 [node name="Brand" type="Label" parent="UI/Root/TopBar/Row" unique_id=1373865202]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.75, 1, 1)
+theme_override_colors/font_color = Color(0.941, 0.541, 0.18, 1)
+theme_override_fonts/font = ExtResource("6_silk")
+theme_override_font_sizes/font_size = 20
 text = "BUILDER"
 
 [node name="Gap1" type="Control" parent="UI/Root/TopBar/Row" unique_id=1373865203]
@@ -171,6 +174,8 @@ layout_mode = 2
 focus_mode = 0
 theme_override_styles/pressed = SubResource("Style_erase")
 theme_override_styles/hover_pressed = SubResource("Style_erase")
+theme_override_colors/font_pressed_color = Color(0.953, 0.914, 0.824, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.953, 0.914, 0.824, 1)
 toggle_mode = true
 text = "Erase"
 
@@ -216,7 +221,9 @@ theme_override_constants/separation = 10
 
 [node name="PiecesLabel" type="Label" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865213]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
+theme_override_fonts/font = ExtResource("6_silk")
+theme_override_font_sizes/font_size = 12
 text = "PIECES"
 
 [node name="WallRow" type="HBoxContainer" parent="UI/Root/LeftPanel/LeftBox" unique_id=1373865214]
@@ -314,7 +321,7 @@ offset_right = 260.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+theme_override_colors/font_color = Color(0.953, 0.914, 0.824, 1)
 text = "Ready"
 horizontal_alignment = 1
 
@@ -327,7 +334,7 @@ offset_top = -84.0
 offset_right = 520.0
 offset_bottom = -14.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
 text = "Q / E turn    W S A D move    Z / C up and down    Tab look    Esc menu
 R side    1-4 pieces    Ctrl+Z undo    Ctrl+Shift+Z redo    Ctrl+S save"
 
@@ -352,7 +359,9 @@ theme_override_constants/separation = 10
 
 [node name="MenuTitle" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865232]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.953, 0.914, 0.824, 1)
+theme_override_fonts/font = ExtResource("6_silk")
+theme_override_font_sizes/font_size = 20
 text = "Menu"
 horizontal_alignment = 1
 
@@ -368,7 +377,9 @@ layout_mode = 2
 
 [node name="SaveLabel" type="Label" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865235]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.56, 0.64, 1)
+theme_override_colors/font_color = Color(0.541, 0.561, 0.604, 1)
+theme_override_fonts/font = ExtResource("6_silk")
+theme_override_font_sizes/font_size = 12
 text = "SAVE / LOAD"
 
 [node name="NameEdit" type="LineEdit" parent="UI/Root/MenuPanel/MenuBox" unique_id=1373865236]

@@ -1,0 +1,16 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797948730
+BRAND_KIT.md::TextFile::-1::1797948710::0::1::::<><><>0<>0<><>::
+Grid.png::CompressedTexture2D::6547291407915864753::1797947808::1797948477::1::::<><><>0<>0<>f3e3664b6c9dd154e0cecb37ada20eac<>res://.godot/imported/Grid.png-2111b632e1715715316a25911ba3fa72.s3tc.ctex::
+icon.svg::CompressedTexture2D::4585516391191331078::1797800102::1797948476::1::::<><><>0<>0<>43399fa714f7ec08dac98e4d0fa9d44b<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+Models.tres::MeshLibrary::4186630099056402379::1797948341::0::1::::<><><>0<>0<><>::
+theme.tres::Theme::2848129030870264110::1797948704::0::1::::<><><>0<>0<><>::
+::res://fonts/::1797948704
+OFL-orbitron.txt::TextFile::-1::1797948704::0::1::::<><><>0<>0<><>::
+OFL-silkscreen.txt::TextFile::-1::1797948704::0::1::::<><><>0<>0<><>::
+Orbitron.ttf::FontFile::6237328313764927065::1797948704::1797948733::1::::<><><>0<>0<>919210134083020a90d94a8b2a509bab<>res://.godot/imported/Orbitron.ttf-4445948bcfa27adc2c9432ca542be766.fontdata::
+Silkscreen-Regular.ttf::FontFile::1317738500314795208::1797948704::1797948733::1::::<><><>0<>0<>cdbc10b7d20140dfc402c34b5f84bc32<>res://.godot/imported/Silkscreen-Regular.ttf-e7c9095ae8ad479e83bb3f0632782855.fontdata::
+::res://Scene/::1797948341
+Build Area.tscn::PackedScene::2887328547159893393::1797948704::0::1::::<><><>0<>0<><>::uid://c0js6ypm0jiwn::::res://Grid.png<>uid://b0wbglc14llqx::::res://Models.tres<>uid://ejpdf1m751l4::::res://Script/grid_builder.gd<>uid://bgtwje8vhjyuo::::res://theme.tres
+::res://Script/::1797800102
+grid_builder.gd::GDScript::300251189982742123::1797800102::0::1::::<>GridMap<><>0<>0<><>::
